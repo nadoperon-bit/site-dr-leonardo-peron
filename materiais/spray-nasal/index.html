@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0e3a4d">
+<title>Spray nasal: o spray que vicia o nariz | Dr. Leonardo Peron</title>
+<meta name="description" content="Simulador interativo: veja como o spray descongestionante nasal age, ouça o ar passar e entenda a rinite medicamentosa. Conteúdo educativo do Dr. Leonardo Peron, otorrinolaringologista (CRM-ES 23999 · RQE 16401). Não substitui consulta.">
+<style>
+  :root{
+    --ink:#102a3a; --ink-soft:#3d5a6b; --bg:#f2f6f8; --surface:#ffffff;
+    --surface-2:#e8f0f3; --line:#d7e3e9; --teal:#0b6e6b; --teal-dark:#084f4d;
+    --teal-soft:#e2f1f0; --navy:#0e3a4d; --amber:#c47b2a;
+    --radius:18px; --shadow:0 18px 44px -18px rgba(14,58,77,.28); --header-h:60px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e8f1f5; --ink-soft:#a9c0cc; --bg:#0a1c26; --surface:#102833;
+      --surface-2:#16333f; --line:#22434f; --teal:#3fbdb6; --teal-dark:#7fd8d2;
+      --teal-soft:#123a3a; --navy:#0d2c3c; --amber:#e0a04e;
+      --shadow:0 18px 44px -18px rgba(0,0,0,.6);
+    }
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Public Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+  a{color:var(--teal-dark)}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:12px 18px;z-index:200;border-radius:0 0 12px 0;font-weight:600}
+  .skip:focus{left:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px;width:100%}
+  .site-header{position:sticky;top:0;z-index:100;height:var(--header-h);
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;gap:16px;height:var(--header-h)}
+  .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:var(--ink);margin-right:auto;padding:6px 0;min-height:44px;justify-content:center}
+  .brand b{font-family:"Lora",Georgia,serif;font-size:1.08rem;font-weight:600}
+  .brand span{font-size:.72rem;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  nav.main{display:none;gap:4px}
+  nav.main a{color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+  nav.main a:hover{color:var(--ink);background:var(--surface-2)}
+  @media(min-width:860px){nav.main{display:flex}}
+  @media(max-width:859px){
+    nav.main{display:flex}
+    nav.main a:not(.back){display:none}
+    nav.main a.back{white-space:nowrap;padding:10px 8px;font-size:.88rem}
+    .btn.btn-head{display:none}
+    .brand b{font-size:1rem}
+  }
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:.98rem;
+    text-decoration:none;cursor:pointer;border-radius:999px;padding:13px 24px;border:1.5px solid transparent;
+    transition:background .2s, border-color .2s;min-height:48px;font-family:inherit}
+  .btn-head{padding:10px 20px;min-height:42px;font-size:.92rem;background:var(--teal);color:#fff;white-space:nowrap}
+  .btn-head:hover{background:var(--teal-dark)}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-teal:hover{background:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){.btn-head,.btn-teal{color:#06231f}}
+  @media(max-width:480px){.brand span{display:none}.btn-head{padding:10px 16px}}
+  main.page{flex:1;padding-top:22px;padding-bottom:44px}
+  .crumb{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px}
+  .crumb a{text-decoration:none;font-weight:600}
+  .crumb a:hover{text-decoration:underline}
+  .crumb span[aria-hidden]{margin:0 4px}
+  .after{max-width:1040px;margin:20px auto 0;display:grid;gap:14px}
+  .notice{background:var(--teal-soft);border:1px solid var(--line);color:var(--ink);border-radius:var(--radius);padding:14px 18px;font-weight:600;font-size:.95rem}
+  .ident{color:var(--ink-soft);font-size:.92rem;font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .cta-row .hint{color:var(--ink-soft);font-size:.92rem}
+  footer{background:var(--navy);color:#a9c6d4;padding:34px 0}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;justify-content:space-between}
+  footer strong{color:#fff;font-family:"Lora",Georgia,serif;font-size:1.08rem;font-weight:600;display:block;margin-bottom:4px}
+  footer p{font-size:.9rem;line-height:1.6}
+  footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+  footer a{color:#dcebf2;text-decoration:none;font-weight:600;padding:6px 0;display:inline-block;min-height:32px}
+  footer a:hover{color:#7fd8d2}
+  .foot-legal{border-top:1px solid rgba(255,255,255,.14);margin-top:24px;padding-top:18px;font-size:.84rem;color:#7e9dab}
+
+  /* Simulador (escopo isolado em #sim) */
+  #sim{color-scheme:light;--s-bg:#fbeee6;--s-ink:#3b2a3f;--s-soft:#80698a;--s-card:#fff8f3;--s-acc:#d94a68;--s-line:#ecd3c6;--s-air:#a9dcf7;
+    position:relative;max-width:1040px;margin:0 auto;border-radius:28px;overflow:hidden;
+    background:var(--s-bg);color:var(--s-ink);
+    font:600 16px/1.5 Nunito,"Trebuchet MS",system-ui,sans-serif;
+    box-shadow:var(--shadow);border:1px solid var(--line)}
+  #sim *{min-width:0}
+  #sim button,#sim input{font:inherit;color:inherit}
+  #sim button{cursor:pointer}
+  #sim button:focus-visible,#sim input:focus-visible{outline:3px solid var(--s-acc);outline-offset:3px}
+  #sim header{padding:20px max(4vw,16px) 4px}
+  #sim h1{font-family:inherit;font-size:clamp(26px,3.6vw,40px);font-weight:900;line-height:1.05;margin:0;letter-spacing:0;color:var(--s-ink)}
+  #sim header p{margin:6px 0 0;color:var(--s-soft)}
+  #sim main{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;padding:10px max(2vw,12px)}
+  #sim #viz,#sim #graf{position:relative;border-radius:32px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff6ee,#f8dccd)}
+  #sim #viz{min-height:340px}
+  #sim #nose{position:absolute;inset:0;width:100%;height:100%}
+  #sim #state,#sim #day{position:absolute;top:16px;font-weight:900;font-size:clamp(18px,2.4vw,26px);padding:5px 16px;border-radius:999px;background:var(--s-card);border:2px solid var(--s-line)}
+  #sim #state{left:16px}
+  #sim #day{right:16px;background:var(--s-ink);border-color:var(--s-ink);color:#fff}
+  #sim #graf{min-height:200px;background:#fff8f3}
+  #sim #cv{position:absolute;inset:0;width:100%;height:100%}
+  #sim #ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:4px max(4vw,16px) 12px}
+  #sim #ctl button{border:0;background:var(--s-card);border-radius:999px;padding:12px 20px;min-height:48px;font-weight:800;box-shadow:0 2px 0 var(--s-line)}
+  #sim #ctl #spray{background:var(--s-acc);color:#fff;font-weight:900;font-size:19px;box-shadow:0 3px 0 #a82f4b}
+  #sim #ctl #auto[aria-pressed=true]{background:var(--s-ink);color:#fff}
+  #sim #sl{flex:1 1 280px;display:flex;align-items:center;gap:10px;font-weight:800}
+  #sim #sl input{flex:1;height:44px;accent-color:var(--s-acc)}
+  #sim small{color:var(--s-soft);display:block;padding:0 max(4vw,16px) 18px;font-size:13.5px}
+  @media(max-width:720px){
+    #sim main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(320px,1.5fr) 200px}
+  }
+  @media(max-width:560px){
+    #sim{border-radius:22px}
+    main.page{padding-left:12px;padding-right:12px}
+    .site-header .wrap{padding:0 14px}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sim">Pular para o simulador</a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="../../index.html" aria-label="Dr. Leonardo Peron — página inicial">
+      <b>Dr. Leonardo Peron</b>
+      <span>Otorrinolaringologia · Vitória/ES</span>
+    </a>
+    <nav class="main" aria-label="Navegação principal">
+      <a class="back" href="../../index.html">← Voltar ao site</a>
+      <a href="../index.html">Materiais</a>
+      <a href="../../index.html#agendar">Como agendar</a>
+    </nav>
+    <a class="btn btn-head" href="../../index.html#agendar">Agendar consulta</a>
+  </div>
+</header>
+
+<main class="wrap page" id="conteudo">
+  <p class="crumb"><a href="../../index.html">Início</a><span aria-hidden="true">/</span><a href="../index.html">Materiais</a><span aria-hidden="true">/</span>Spray nasal</p>
+
+  <section id="sim" aria-label="Simulador: o spray que vicia o nariz">
+  <header><h1>O spray que vicia o nariz</h1><p>Aplique o spray, ouça o ar passar e aumente os dias de uso.</p></header>
+  <main>
+  <div id="viz">
+  <svg id="nose" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nariz em corte: a mucosa rosa incha e fecha a passagem do ar">
+  <defs>
+  <linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbd9c4"/><stop offset="1" stop-color="#efb99f"/></linearGradient>
+  <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f6ff"/><stop offset="1" stop-color="#b5e0f8"/></linearGradient>
+  <clipPath id="cc"><path id="cav" d="M92,272 C104,232 140,170 190,128 C250,86 372,84 430,118 C478,146 494,200 492,260 L492,450 L402,450 L402,330 C402,300 388,288 362,287 L176,287 C160,287 150,290 140,284 Z"/></clipPath>
+  </defs>
+  <path d="M214,-10 C196,30 188,64 176,96 C152,150 96,206 62,244 C46,264 58,284 82,282 L146,290 C160,300 158,316 146,328 C134,340 138,352 152,356 C138,364 138,380 152,388 C150,410 156,430 168,450 L620,450 L620,-10 Z" fill="url(#gS)" stroke="#e2a68c" stroke-width="5"/>
+  <use href="#cav" fill="url(#gA)" stroke="#e58e9d" stroke-width="9" stroke-linejoin="round"/>
+  <g clip-path="url(#cc)">
+  <g id="air" stroke-linecap="round" fill="none"></g>
+  <g id="turb" fill="none" stroke-linecap="round">
+  <path d="M292,128 C330,116 366,118 398,130"/><path d="M226,184 C280,166 350,168 404,186"/><path d="M196,240 C260,226 340,228 398,242"/></g>
+  <g id="shine" fill="none" stroke="#fff" stroke-linecap="round" opacity=".35"><path d="M296,121 C330,112 356,112 380,118"/><path d="M232,173 C280,158 340,159 380,168"/><path d="M204,228 C260,215 330,216 376,224"/></g>
+  </g>
+  <g id="airOut" stroke-linecap="round" fill="none"></g>
+  <g id="mist" fill="#fff" stroke="#8cc8ea" stroke-width="1"></g>
+  <g id="bottle"><rect x="78" y="296" width="16" height="36" rx="7" fill="#fff" stroke="#c9b3d6" stroke-width="3"/><rect x="62" y="328" width="48" height="16" rx="6" fill="#fff" stroke="#c9b3d6" stroke-width="3"/><rect x="66" y="344" width="40" height="84" rx="10" fill="#b6a0dc" stroke="#9a81c8" stroke-width="3"/><path d="M86,368 c-9,13 -11,17 -11,22 a11,11 0 0 0 22,0 c0,-5 -2,-9 -11,-22z" fill="#fff"/></g>
+  </svg>
+  <span id="state">Nariz entupido</span><span id="day">Dia 1</span>
+  </div>
+  <div id="graf"><canvas id="cv" role="img" aria-label="Gráfico do nariz aberto ou entupido ao longo do tempo"></canvas></div>
+  </main>
+  <section id="ctl" aria-label="Controles do simulador">
+  <button id="spray">Usar spray</button>
+  <label id="sl"><span>Dias de uso seguido</span><input type="range" id="dias" min="1" max="30" value="1"><b id="dv">1</b></label>
+  <button id="auto" aria-pressed="false">Passar 30 dias</button><button id="som" aria-pressed="true">Som: ligado</button>
+  </section>
+  <small>Modelo ilustrativo: a velocidade e a intensidade variam de pessoa para pessoa. Vale para descongestionantes como nafazolina e oximetazolina. Soro fisiológico e corticoide nasal não causam esse efeito rebote. Não substitui consulta.</small>
+  </section>
+
+  <div class="after">
+    <p class="notice">Conteúdo educativo. Não substitui consulta.</p>
+    <p class="ident">Dr. Leonardo Peron · Médico otorrinolaringologista · CRM-ES 23999 · RQE 16401</p>
+    <div class="cta-row">
+      <a class="btn btn-teal" href="../../index.html#agendar">Agendar consulta</a>
+      <span class="hint">Veja os passos em “Como agendar” na página inicial.</span>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <strong>Dr. Leonardo Peron</strong>
+        <p>Médico otorrinolaringologista<br>CRM-ES 23999 · RQE 16401<br>Atendimento adulto e infantil</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <a href="../../index.html">Página inicial</a>
+        <a href="../index.html">Materiais</a>
+        <a href="../../index.html#agendar">Como agendar</a>
+        <a href="../../index.html#local">Local e convênios</a>
+      </nav>
+    </div>
+    <p class="foot-legal">As informações desta página são de caráter informativo e não substituem a consulta médica. Em caso de urgência, procure um pronto-socorro.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg",cl=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k;
+let day=1,op=.3,hold=0,muted=false,auto=null,ctx=null,A=null,last=0,clock=0,shot=-9,hist=[],marks=[];
+const WIN=9;
+const reb=()=>{const x=cl((day-3)/21);return x*x*(3-2*x)};
+const basal=()=>mix(.3,.05,reb()),pico=()=>mix(.98,.7,reb()),dura=()=>mix(3.6,.75,reb());
+
+/* som: ruído filtrado em ritmo de respiração */
+function audio(){
+  if(ctx)return;ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const n=ctx.sampleRate*3,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);let s=7;
+  for(let i=0;i<n;i++){s=(s*16807)%2147483647;d[i]=s/1073741823.5-1}
+  const src=ctx.createBufferSource();src.buffer=b;src.loop=true;
+  const wide=ctx.createBiquadFilter(),gw=ctx.createGain(),nar=ctx.createBiquadFilter(),gn=ctx.createGain(),br=ctx.createGain(),out=ctx.createGain(),ps=ctx.createBiquadFilter(),gp=ctx.createGain();
+  wide.type="bandpass";wide.frequency.value=900;wide.Q.value=.45;nar.type="bandpass";nar.frequency.value=2100;nar.Q.value=7;
+  ps.type="highpass";ps.frequency.value=3500;gp.gain.value=0;br.gain.value=0;
+  src.connect(wide);wide.connect(gw);gw.connect(br);src.connect(nar);nar.connect(gn);gn.connect(br);br.connect(out);src.connect(ps);ps.connect(gp);gp.connect(out);out.connect(ctx.destination);src.start();
+  A={wide,gw,nar,gn,br,out,gp};
+}
+function breath(t){ // 0..1 força, sinal = inspira/expira
+  const p=(t/2.6)%1;return p<.46?Math.sin(p/.46*Math.PI):p<.54?0:-.75*Math.sin((p-.54)/.46*Math.PI)}
+function spray(){
+  audio();ctx.resume&&ctx.resume();hold=dura();shot=clock;marks.push(clock);
+  const t=ctx.currentTime,g=A.gp.gain;g.cancelScheduledValues(t);g.setValueAtTime(0,t);g.linearRampToValueAtTime(.5,t+.02);g.setTargetAtTime(0,t+.16,.07)}
+function setDay(v){day=v;$("dias").value=v;$("dv").textContent=Math.round(v);$("day").textContent="Dia "+Math.round(v)}
+function stopAuto(){auto=null;$("auto").setAttribute("aria-pressed",false)}
+$("spray").onclick=spray;$("dias").oninput=e=>{stopAuto();setDay(+e.target.value)};
+$("auto").onclick=()=>{if(auto!==null){stopAuto();return}audio();ctx.resume&&ctx.resume();setDay(1);auto=0;$("auto").setAttribute("aria-pressed",true)};
+$("som").onclick=()=>{muted=!muted;$("som").textContent="Som: "+(muted?"desligado":"ligado");$("som").setAttribute("aria-pressed",!muted)};
+
+/* ar */
+const ys=[[158,150],[212,206],[279,279]],P=[];
+for(let i=0;i<27;i++){const l=document.createElementNS(NS,"path");$("air").appendChild(l);P.push({l,lane:i%3,u:(i*.6180339)%1,j:((i*37)%11)/11-.5})}
+const out=[0,1,2,3].map(i=>{const l=document.createElementNS(NS,"path");$("airOut").appendChild(l);return l});
+const mist=[...Array(22)].map((_,i)=>{const c=document.createElementNS(NS,"circle");$("mist").appendChild(c);return{c,a:((i*53)%22)/22-.5,s:.6+((i*29)%10)/16}});
+function pt(u,lane,j){const [a,b]=ys[lane],K=[[104,262],[160,mix(238,a,.45)],[225,a],[320,b-4],[410,a+8],[448,270],[448,450]];
+  const x=u*(K.length-1),i=Math.min(K.length-2,Math.floor(x)),f=x-i,q=K[Math.max(0,i-1)],r=K[i],s=K[i+1],t=K[Math.min(K.length-1,i+2)];
+  const c=k=>.5*(2*r[k]+(s[k]-q[k])*f+(2*q[k]-5*r[k]+4*s[k]-t[k])*f*f+(3*r[k]-q[k]-3*s[k]+t[k])*f*f*f);return[c(0),c(1)+j*9]}
+
+const cv=$("cv"),g=cv.getContext("2d");let W=0,H=0,D=1;
+const ro=new ResizeObserver(()=>{D=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D});ro.observe(cv);
+function chart(){
+  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);const T=44,B=H-40,y=o=>mix(B,T,o),x=t=>W-26-(clock-t)/WIN*(W-40);
+  g.font="800 14px Nunito,sans-serif";g.fillStyle="#80698a";g.textAlign="left";g.fillText("aberto",16,28);g.fillText("entupido",16,H-12);
+  g.strokeStyle="rgba(59,42,63,.16)";g.lineWidth=2;g.setLineDash([3,7]);for(const o of[0,1]){g.beginPath();g.moveTo(14,y(o));g.lineTo(W-14,y(o));g.stroke()}g.setLineDash([]);
+  if(hist.length<2)return;
+  g.beginPath();hist.forEach(([t,o],i)=>g[i?"lineTo":"moveTo"](x(t),y(o)));g.lineJoin="round";g.lineWidth=6;g.strokeStyle="#4fa9d8";g.stroke();
+  g.lineTo(x(clock),B);g.lineTo(x(hist[0][0]),B);g.fillStyle="rgba(127,196,235,.32)";g.fill();
+  g.fillStyle="#d94a68";for(const m of marks){const a=x(m);if(a<14)continue;g.beginPath();g.moveTo(a,T-6);g.lineTo(a-8,T-20);g.lineTo(a+8,T-20);g.fill()}
+  if(W>250){g.textAlign="right";g.fillText("▼ spray",W-16,H-12)}
+  g.beginPath();g.arc(x(clock),y(op),9,0,7);g.fillStyle=op>.5?"#4fa9d8":"#d94a68";g.fill();g.lineWidth=3;g.strokeStyle="#fff";g.stroke();
+}
+let phase=0;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;clock+=dt;
+  if(auto!==null){auto+=dt;setDay(Math.min(30,1+auto/15*29));if(op<basal()+.1&&clock-shot>.9)spray();if(auto>19)stopAuto()}
+  if(hold>0){hold-=dt;op+=(pico()-op)*(1-Math.exp(-dt/.22))}else op+=(basal()-op)*(1-Math.exp(-dt/mix(.9,.45,reb())));
+  hist.push([clock,op]);while(hist.length&&hist[0][0]<clock-WIN)hist.shift();marks=marks.filter(m=>m>clock-WIN);
+  const sw=1-op,r=reb(),b=breath(clock);
+  const col=`rgb(${mix(244,214,sw*.5+r*.5)|0},${mix(168,74,sw*.5+r*.5)|0},${mix(180,100,sw*.5+r*.5)|0})`;
+  [[12,34],[20,62],[24,92]].forEach(([a,z],i)=>{const k=$("turb").children[i];k.setAttribute("stroke-width",mix(a,z,sw).toFixed(1));k.setAttribute("stroke",col);$("shine").children[i].setAttribute("stroke-width",(3+sw*5).toFixed(1))});
+  phase+=dt*(b>0?b:b*.8)*mix(.05,.75,op);
+  P.forEach(p=>{const u=((p.u+phase)%1+1)%1,[x,y]=pt(u,p.lane,p.j),[x2,y2]=pt(Math.max(0,u-.035-.03*op),p.lane,p.j);
+    p.l.setAttribute("d",`M${x2.toFixed(1)},${y2.toFixed(1)} L${x.toFixed(1)},${y.toFixed(1)}`);p.l.setAttribute("stroke","#3f9fd4");p.l.setAttribute("stroke-width",mix(3,7,op).toFixed(1));
+    p.l.setAttribute("opacity",(Math.min(1,u*9,(1-u)*9)*mix(.12,.85,op)*(.35+.65*Math.abs(b))).toFixed(2))});
+  out.forEach((l,i)=>{const v=b>0?1-((clock*1.1+i/4)%1):(clock*1.1+i/4)%1,x=92-v*46,y=282+v*34+(i-1.5)*9*v;l.setAttribute("d",`M${x},${y} l${-12},${9}`);l.setAttribute("stroke","#3f9fd4");l.setAttribute("stroke-width",5);l.setAttribute("opacity",(clock-shot<.9?0:Math.abs(b)*(1-v)*op*.9).toFixed(2))});
+  const q=clock-shot,up=cl(q/.08)*(1-cl((q-.6)/.25));$("bottle").setAttribute("transform",`translate(6,${mix(170,q<.25?-6:0,up).toFixed(1)})`);
+  mist.forEach(m=>{const k=cl((q-.04)/(.5*m.s+.2));const on=q>.04&&k<1;m.c.setAttribute("opacity",on?(1-k).toFixed(2):0);if(on){m.c.setAttribute("cx",(98+k*190*m.s).toFixed(1));m.c.setAttribute("cy",(272-k*100*m.s+m.a*110*k).toFixed(1));m.c.setAttribute("r",(2.5+4*k).toFixed(1))}});
+  const s=$("state"),txt=op>.62?"Nariz aberto":op>.36?"Entupindo…":"Nariz entupido";if(s.textContent!==txt)s.textContent=txt;
+  s.style.background=op>.62?"#a9dcf7":op>.36?"#f6c66b":"#d94a68";s.style.borderColor="transparent";s.style.color=op>.36?"#3b2a3f":"#fff";
+  if(A){const t=ctx.currentTime,m=Math.abs(b);A.br.gain.setTargetAtTime(m*(q<.45?.1:1),t,.03);A.gw.gain.setTargetAtTime(mix(.03,.85,op*op),t,.05);A.gn.gain.setTargetAtTime(mix(.5,0,cl(op*1.5)),t,.05);
+    A.wide.frequency.setTargetAtTime(b>0?1100:700,t,.05);A.nar.frequency.setTargetAtTime((b>0?2100:1500)+250*m,t,.05);A.out.gain.setTargetAtTime(muted?0:.8,t,.03)}
+  chart();requestAnimationFrame(frame)}
+requestAnimationFrame(t=>{last=t;frame(t)});
+}
+</script>
+</body>
+</html>

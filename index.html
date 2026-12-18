@@ -328,6 +328,70 @@
   .casa-precos small{display:block;font-family:"DM Sans",sans-serif;font-size:.8rem;font-weight:500;color:var(--ink-soft)}
   .casa-precos p{font-size:.9rem;margin-top:12px}
   
+
+  /* mapa anatômico */
+  .mapa{display:grid;gap:8px 64px;align-items:center}
+  @media(min-width:860px){.mapa{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+
+  /* ---------- figura ---------- */
+  .mapa figure{position:relative;max-width:min(420px,78vw);width:100%;margin:0 auto}
+  svg.cabeca{display:block;width:100%;height:auto;overflow:visible}
+  .contorno{fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .anat{fill:none;stroke:#7FA39A;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:stroke .35s,opacity .35s,stroke-width .35s}
+  .anat.on{stroke:var(--amber);opacity:1;stroke-width:1.6}
+  .grade line{stroke:var(--line);stroke-width:.6}
+
+  .osso{fill:none;stroke:#7FA39A;stroke-width:.9;opacity:.4}
+  .moldura{fill:var(--bg);stroke:var(--teal);stroke-width:1}
+  .guia{fill:none;stroke:var(--teal);stroke-width:.6;opacity:.45;transition:stroke .3s,opacity .3s}
+  .guia.on{stroke:var(--amber);opacity:.9}
+  .atras{stroke-dasharray:2.5 2;opacity:.75}
+  .atras.on{stroke-dasharray:none}
+  .tracej{stroke-dasharray:2 2}
+  .rotulo{font:italic 12px "Source Serif 4",Georgia,serif;fill:var(--ink-soft);text-anchor:middle}
+  .mapa figure{max-width:min(560px,100%) !important}
+  .ponto{cursor:pointer;outline:none}
+  .ponto .alvo{fill:transparent}
+  .ponto .anel{fill:var(--bg);stroke:var(--teal);stroke-width:1.1;transition:all .25s}
+  .ponto text{font:italic 600 14px "Source Serif 4",Georgia,serif;fill:var(--teal);text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:fill .25s}
+  .ponto:hover .anel,.ponto:focus-visible .anel{stroke:var(--amber)}
+  .ponto.on .anel{fill:var(--amber);stroke:var(--amber)}
+  .ponto.on text{fill:#fff}
+  .ponto:focus-visible .anel{stroke-width:2}
+
+  figcaption{margin-top:6px;text-align:center;font:italic .82rem "Source Serif 4",Georgia,serif;color:var(--ink-soft)}
+
+  /* ---------- legenda ---------- */
+  ol.legenda{list-style:none;border-top:1px solid var(--line)}
+  .legenda li{border-bottom:1px solid var(--line)}
+  .legenda button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:34px 1fr 18px;align-items:baseline;gap:6px;padding:16px 0}
+  .legenda .n{font:italic 600 1rem "Source Serif 4",Georgia,serif;color:#7FA39A;transition:color .25s}
+  .legenda .t{font:600 1.15rem/1.3 "Source Serif 4",Georgia,serif;color:var(--teal)}
+  .legenda .mais{position:relative;width:12px;height:12px;align-self:center}
+  .legenda .mais::before,.legenda .mais::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1px;background:var(--teal);transition:transform .3s}
+  .legenda .mais::after{transform:rotate(90deg)}
+  .legenda button:focus-visible .t{text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:4px}
+  .legenda li.on .n{color:var(--amber)}
+  .legenda li.on .mais::after{transform:rotate(0)}
+  .legenda .corpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .legenda li.on .corpo{grid-template-rows:1fr}
+  .legenda .corpo>div{overflow:hidden}
+  .legenda .corpo p{padding:0 0 18px 40px;color:var(--ink-soft);font-size:.95rem;max-width:46ch}
+
+  /* ---------- rodapé da seção ---------- */
+  .notas{display:grid;gap:0 48px;margin-top:56px;border-top:1px solid var(--line)}
+  @media(min-width:860px){.notas{grid-template-columns:1fr 1fr}}
+  .notas div{padding:20px 0;border-bottom:1px solid var(--line)}
+  @media(min-width:860px){.notas div{border-bottom:0}}
+  .notas h3{font:600 1.05rem "Source Serif 4",Georgia,serif;color:var(--teal);margin-bottom:4px}
+  .notas p{color:var(--ink-soft);font-size:.93rem}
+  .notas a{color:#934620}
+
+  /* desenho do traço ao entrar */
+  .desenha{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+  .desenha.vai{animation:traco 2.4s cubic-bezier(.6,.1,.3,1) forwards}
+  @keyframes traco{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){.desenha{stroke-dasharray:none;stroke-dashoffset:0}.desenha.vai{animation:none}}
 </style>
 </head>
 <body>
@@ -425,49 +489,155 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>Como posso ajudar?</h2>
-        <p>Veja algumas das queixas que acompanho no consultório.</p>
+        <p>Toque numa região para ver as queixas que acompanho no consultório.</p>
       </div>
-      <div class="grid-trata">
-        <article class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a3 3 0 0 0-6 0c0 2 3 2.5 3 5"/></svg></div>
-          <h3>Ouvido e audição</h3>
-          <p>Dor de ouvido, otites, zumbido, perda de audição, sensação de ouvido tampado, cera impactada e secreção no ouvido.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9.5a3.5 3.5 0 0 1-3.5 3.5H7"/><path d="M12 16c1.2 0 2 .8 2 2a3 3 0 0 1-3 3h-1.5"/></svg></div>
-          <h3>Nariz e seios da face</h3>
-          <p>Rinite, sinusite, nariz entupido, desvio de septo, sangramento nasal, perda de olfato e dor ou pressão na face.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v7"/><path d="M8 21c0-4 1.8-5.5 4-5.5s4 1.5 4 5.5"/><path d="M7 10a5 5 0 0 0 10 0"/></svg></div>
-          <h3>Garganta e voz</h3>
-          <p>Dor de garganta recorrente, amigdalite, rouquidão, pigarro, tosse persistente e dificuldade para engolir.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></div>
-          <h3>Ronco e apneia do sono</h3>
-          <p>Ronco alto, pausas na respiração durante o sono, sono não reparador e sonolência durante o dia.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 22a10 10 0 0 1-10-10"/><path d="M22 12a10 10 0 0 1-10 10"/><path d="M2 12a10 10 0 0 1 10-10"/></svg></div>
-          <h3>Tontura e equilíbrio</h3>
-          <p>Vertigem, sensação de que tudo gira, desequilíbrio e enjoo associados a problemas do ouvido interno.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
-          <h3>Crianças</h3>
-          <p>Otites de repetição, respiração pela boca, ronco infantil, adenoide e amígdalas aumentadas e atraso de fala associado à audição.</p>
-        </article>
-        <article class="card wide reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/></svg></div>
+      <div class="mapa">
+        <figure>
+      <svg class="cabeca" viewBox="-150 24 570 452" role="img" aria-label="Corte da cabeça e do pescoço, com detalhe do ouvido, mostrando as regiões atendidas pelo otorrino">
+        <!-- ======= CORTE SAGITAL ======= -->
+        <!-- coluna cervical -->
+        <g class="osso">
+          <g transform="translate(-8 0)">
+          <path d="M 200 252 h 20 a 4 4 0 0 1 4 4 v 16 a 4 4 0 0 1 -4 4 h -20 a 4 4 0 0 1 -4 -4 v -16 a 4 4 0 0 1 4 -4 Z"/>
+          <path d="M 201 282 h 20 a 4 4 0 0 1 4 4 v 18 a 4 4 0 0 1 -4 4 h -20 a 4 4 0 0 1 -4 -4 v -18 a 4 4 0 0 1 4 -4 Z"/>
+          <path d="M 202 314 h 20 a 4 4 0 0 1 4 4 v 18 a 4 4 0 0 1 -4 4 h -20 a 4 4 0 0 1 -4 -4 v -18 a 4 4 0 0 1 4 -4 Z"/>
+          <path d="M 203 346 h 20 a 4 4 0 0 1 4 4 v 18 a 4 4 0 0 1 -4 4 h -20 a 4 4 0 0 1 -4 -4 v -18 a 4 4 0 0 1 4 -4 Z"/>
+          <path d="M 204 378 h 20 a 4 4 0 0 1 4 4 v 18 a 4 4 0 0 1 -4 4 h -20 a 4 4 0 0 1 -4 -4 v -18 a 4 4 0 0 1 4 -4 Z"/>
+          <path d="M 205 410 h 20 a 4 4 0 0 1 4 4 v 18 a 4 4 0 0 1 -4 4 h -20 a 4 4 0 0 1 -4 -4 v -18 a 4 4 0 0 1 4 -4 Z"/>
+          <path d="M 206 442 h 20 a 4 4 0 0 1 4 4 v 24"/>
+          <path d="M 182 262 L 184 470 M 194 262 L 196 470"/>
+          <path d="M 182 268 L 162 282 L 164 288 L 182 278 M 182 300 L 162 314 L 164 320 L 182 310 M 182 332 L 162 346 L 164 352 L 182 342 M 182 364 L 162 378 L 164 384 L 182 374 M 182 396 L 162 410 L 164 416 L 182 406 M 182 428 L 162 442 L 164 448 L 182 438"/></g>
+          <path d="M 296 150 C 304 100 268 58 212 56 C 148 58 102 108 100 184 C 100 210 108 226 124 232 C 150 230 176 222 200 210 C 214 202 222 192 232 186 C 254 180 272 176 290 174 C 296 166 296 158 296 150 Z"/>
+          <path d="M 124 238 C 128 262 160 274 184 262 C 190 252 188 240 176 234 C 158 230 138 232 124 238 Z"/>
+          <path d="M 204 206 C 196 226 186 244 176 262 M 218 204 C 210 226 198 246 186 262"/>
+          <!-- base do crânio, sela e clivo -->
+          <path d="M 300 176 C 286 180 272 184 262 186 C 254 188 250 194 244 194 C 238 194 236 188 232 190 C 226 204 222 224 220 244"/>
+          <!-- palato duro -->
+          <path d="M 334 257 C 310 255 284 255 262 257 C 262 260 262 262 262 264 C 286 265 312 265 333 264"/>
+          <path d="M 330 264 C 333 272 333 280 329 286 M 325 298 C 329 302 329 310 325 316"/>
+          <!-- mandíbula (sínfise) e hioide -->
+          <path d="M 320 318 C 330 330 328 350 316 356 C 306 350 306 328 320 318 Z"/>
+          <ellipse cx="263" cy="350" rx="6" ry="3.5"/>
+        </g>
+
+        <!-- contorno da pele (o traço) -->
+        <path class="contorno desenha" d="
+          M 146 470
+          C 142 420 134 372 132 340
+          C 130 318 118 300 104 286
+          C 90 270 84 244 86 210
+          C 88 120 140 44 212 40
+          C 272 36 316 72 322 128
+          C 326 152 326 170 318 184
+          C 330 202 346 222 358 238
+          C 364 246 358 254 348 254
+          C 340 254 334 256 331 260
+          C 334 268 338 276 336 284
+          C 333 288 330 290 332 292
+          C 337 298 335 308 326 312
+          C 322 316 324 322 328 330
+          C 334 342 330 356 316 362
+          C 296 368 280 368 266 372
+          C 264 384 270 392 268 404
+          C 266 428 266 450 268 470"/>
+
+        <!-- r2 · nariz e seios -->
+        <path class="anat" data-r="2" d="M 304 150 C 296 156 296 168 302 173 C 310 171 314 160 312 150 C 310 145 306 145 304 150 Z"/>
+        <path class="anat" data-r="2" d="M 236 198 C 248 196 256 202 256 213 C 256 224 246 229 236 227 C 228 223 226 206 236 198 Z"/>
+        <path class="anat" data-r="2" d="M 318 192 C 300 193 280 195 262 198"/>
+        <path class="anat" data-r="2" d="M 296 210 C 286 205 274 206 268 212 C 276 216 288 215 296 210 Z"/>
+        <path class="anat" data-r="2" d="M 312 227 C 296 218 276 218 266 226 C 276 233 296 233 312 227 Z"/>
+        <path class="anat" data-r="2" d="M 322 246 C 302 236 276 236 264 244 C 276 252 302 252 322 246 Z"/>
+
+        <!-- r4 · sono: adenoide, palato mole e úvula, base da língua -->
+        <path class="anat" data-r="4" d="M 236 229 C 246 232 247 244 240 251 C 234 255 229 251 227 246"/>
+        <path class="anat" data-r="4" d="M 262 257 C 250 259 242 268 240 280 C 240 287 245 289 247 284 C 250 276 255 268 262 264"/>
+        <path class="anat" data-r="4" d="M 326 296 C 320 282 300 270 280 270 C 264 270 254 280 250 296 C 247 312 245 326 244 336"/>
+        <!-- parede posterior da faringe -->
+        <path class="anat" data-r="3 4" d="M 227 246 C 225 280 225 320 227 360 C 229 396 233 436 234 470"/>
+        <!-- amígdala (parede lateral) -->
+        <ellipse class="anat tracej" data-r="3" cx="240" cy="302" rx="4.5" ry="9"/>
+        <!-- assoalho da boca -->
+        <path class="osso" d="M 326 300 C 316 314 300 328 286 338 C 278 344 272 348 268 350"/>
+
+        <!-- r3 · garganta e voz: epiglote, laringe, cordas vocais, traqueia -->
+        <path class="anat" data-r="3" d="M 246 344 C 238 336 233 324 235 314 C 239 318 243 330 250 340"/>
+        <path class="anat" data-r="3" d="M 264 356 C 268 366 268 380 262 392 L 260 470"/>
+        <path class="anat" data-r="3" d="M 240 352 C 242 366 244 380 244 392 L 244 470"/>
+        <path class="anat" data-r="3" d="M 245 362 L 258 360 M 245 371 L 260 368"/>
+        <path class="osso" d="M 260 404 h -4 M 260 416 h -4 M 260 428 h -4 M 260 440 h -4 M 260 452 h -4"/>
+        <!-- esôfago -->
+        <path class="osso" d="M 238 396 C 238 420 239 446 240 470"/>
+
+        <!-- ======= DETALHE DO OUVIDO ======= -->
+        <g transform="translate(-72 134)">
+          <circle class="moldura" r="74"/>
+          <g clip-path="url(#recorte)">
+            <!-- r5 · labirinto, por trás (projeção) -->
+            <g class="labirinto" transform="translate(44 -6)">
+              <path class="anat atras" data-r="5" d="M 2 -6 C 4 -22 -2 -32 -10 -30 C -18 -28 -16 -16 -10 -8"/>
+              <path class="anat atras" data-r="5" d="M -10 -8 C -20 -8 -28 0 -24 10 C -20 18 -10 14 -5 6"/>
+              <path class="anat atras" data-r="5" d="M -4 -2 C -12 -6 -20 -4 -18 0 C -16 4 -10 3 -4 2"/>
+              <ellipse class="anat atras" data-r="5" cx="0" cy="0" rx="5" ry="6.5"/>
+              <path class="anat atras" data-r="5" d="M 4 4 C 6 14 14 20 21 15 C 27 10 23 1 16 3 C 10 5 12 13 17 12 C 20 11 20 7 17 7"/>
+            </g>
+            <!-- r1 · orelha externa -->
+            <g class="orelha">
+              <path class="contorno" d="M 14 -34 C 8 -52 -14 -60 -30 -50 C -44 -40 -46 -14 -40 6 C -36 20 -28 30 -24 40 C -20 52 -6 58 4 50 C 10 44 10 36 8 30"/>
+              <path class="anat" data-r="1" d="M 8 -37 C 0 -47 -18 -49 -29 -39 C -37 -29 -37 -9 -33 8 C -31 18 -27 26 -23 33"/>
+              <path class="anat" data-r="1" d="M -9 22 C -20 8 -22 -8 -16 -22 C -12 -31 -4 -38 4 -41 M -16 -22 C -8 -20 2 -22 10 -27"/>
+              <path class="anat" data-r="1" d="M 14 -33 C 6 -24 0 -16 -2 -8"/>
+              <path class="contorno" d="M 17 -4 C 24 0 24 13 15 18"/>
+              <path class="anat" data-r="1" d="M 7 27 C 3 20 -4 18 -9 22"/>
+              <path class="anat" data-r="1" d="M -2 -8 C -10 0 -12 14 -4 20 C 2 24 8 22 10 16"/>
+              <ellipse class="anat" data-r="1" cx="10" cy="5" rx="3.5" ry="5.5"/>
+              <path class="anat atras" data-r="1" d="M 14 3 C 22 2 30 1 37 0"/>
+            </g>
+          </g>
+        </g>
+        <defs><clipPath id="recorte"><circle r="73"/></clipPath></defs>
+        <!-- ligação do detalhe ao ouvido -->
+        <path class="guia" d="M 2 134 L 162 232"/>
+        <circle class="guia" cx="166" cy="234" r="7"/>
+        <text class="rotulo" x="-72" y="230">ouvido · detalhe</text>
+
+        <!-- ======= LINHAS-GUIA E NÚMEROS ======= -->
+        <path class="guia" data-r="1" d="M -100 53 L -94 110"/>
+        <path class="guia" data-r="5" d="M -44 53 L -38 98"/>
+        <path class="guia" data-r="2" d="M 392 222 L 294 226"/>
+        <path class="guia" data-r="4" d="M 392 284 L 252 276"/>
+        <path class="guia" data-r="3" d="M 392 366 L 254 365"/>
+
+        <g class="ponto" data-r="1" tabindex="0" role="button" aria-label="Ouvido e audição"><circle class="alvo" cx="-100" cy="40" r="26"/><circle class="anel" cx="-100" cy="40" r="13"/><text x="-100" y="40">1</text></g>
+        <g class="ponto" data-r="5" tabindex="0" role="button" aria-label="Tontura e equilíbrio"><circle class="alvo" cx="-44" cy="40" r="26"/><circle class="anel" cx="-44" cy="40" r="13"/><text x="-44" y="40">5</text></g>
+        <g class="ponto" data-r="2" tabindex="0" role="button" aria-label="Nariz e seios da face"><circle class="alvo" cx="400" cy="222" r="26"/><circle class="anel" cx="400" cy="222" r="13"/><text x="400" y="222">2</text></g>
+        <g class="ponto" data-r="4" tabindex="0" role="button" aria-label="Ronco e apneia do sono"><circle class="alvo" cx="400" cy="284" r="26"/><circle class="anel" cx="400" cy="284" r="13"/><text x="400" y="284">4</text></g>
+        <g class="ponto" data-r="3" tabindex="0" role="button" aria-label="Garganta e voz"><circle class="alvo" cx="400" cy="366" r="26"/><circle class="anel" cx="400" cy="366" r="13"/><text x="400" y="366">3</text></g>
+      </svg>
+          <figcaption>Corte do nariz, da boca e do pescoço · detalhe do ouvido</figcaption>
+        </figure>
+        <ol class="legenda">
+      <li data-r="1"><button aria-expanded="false"><span class="n">1</span><span class="t">Ouvido e audição</span><span class="mais"></span></button>
+        <div class="corpo"><div><p>Dor de ouvido, otites, zumbido, perda de audição, ouvido tampado, cera impactada e secreção.</p></div></div></li>
+      <li data-r="2"><button aria-expanded="false"><span class="n">2</span><span class="t">Nariz e seios da face</span><span class="mais"></span></button>
+        <div class="corpo"><div><p>Rinite, sinusite, nariz entupido, desvio de septo, sangramento nasal, perda de olfato e dor ou pressão na face.</p></div></div></li>
+      <li data-r="3"><button aria-expanded="false"><span class="n">3</span><span class="t">Garganta e voz</span><span class="mais"></span></button>
+        <div class="corpo"><div><p>Dor de garganta de repetição, amigdalite, rouquidão, pigarro, tosse persistente e dificuldade para engolir.</p></div></div></li>
+      <li data-r="4"><button aria-expanded="false"><span class="n">4</span><span class="t">Ronco e apneia do sono</span><span class="mais"></span></button>
+        <div class="corpo"><div><p>Ronco alto, pausas na respiração durante o sono, sono que não descansa e sonolência durante o dia.</p></div></div></li>
+      <li data-r="5"><button aria-expanded="false"><span class="n">5</span><span class="t">Tontura e equilíbrio</span><span class="mais"></span></button>
+        <div class="corpo"><div><p>Vertigem, sensação de que tudo gira, desequilíbrio e enjoo ligados ao ouvido interno.</p></div></div></li>
+    </ol>
+      </div>
+      <div class="notas">
+        <div>
+          <h3>Crianças, também</h3>
+          <p>Otites de repetição, respiração pela boca, ronco, adenoide e amígdalas aumentadas e atraso de fala ligado à audição.</p>
+        </div>
+        <div>
           <h3>Exames e cirurgia, quando indicados</h3>
-          <p>Parte dos casos se resolve com tratamento clínico. Quando há indicação de exame complementar ou de cirurgia — como septo, amígdalas, adenoide ou ouvido — a decisão é tomada junto com você, com os riscos e benefícios explicados.</p>
-        </article>
-        <article class="card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20l1-5.2a8.4 8.4 0 1 1 17-3.3Z"/></svg></div>
-          <h3>Não achou sua queixa?</h3>
-          <p>Se o sintoma envolve ouvido, nariz, garganta ou voz, provavelmente é otorrino. Na dúvida, pergunte pelo WhatsApp ao agendar.</p>
-        </article>
+          <p>Muitos casos se resolvem com tratamento clínico. Quando há indicação de exame ou cirurgia, a decisão é tomada junto com você. Não achou sua queixa? <a href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron.">Pergunte no WhatsApp</a>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -774,6 +944,35 @@
     });
   }
 })();
+
+
+  const fig = document.querySelector('svg.cabeca');
+  const itens = [...document.querySelectorAll('.legenda li')];
+  function ativa(r, rolar){
+    fig.querySelectorAll('[data-r]').forEach(el => el.classList.toggle('on', el.dataset.r.split(' ').includes(r)));
+    itens.forEach(li => {
+      const on = li.dataset.r === r;
+      li.classList.toggle('on', on);
+      li.querySelector('button').setAttribute('aria-expanded', on);
+    });
+    if (rolar && matchMedia('(max-width:859px)').matches){
+      const li = itens.find(l => l.dataset.r === r);
+      setTimeout(() => li.scrollIntoView({behavior:'smooth', block:'nearest'}), 120);
+    }
+  }
+  fig.querySelectorAll('.ponto').forEach(p => {
+    p.addEventListener('click', () => ativa(p.dataset.r, true));
+    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ativa(p.dataset.r, true); }});
+  });
+  itens.forEach(li => li.querySelector('button').addEventListener('click', () => ativa(li.dataset.r)));
+  ativa('1');
+
+  // traço sendo desenhado quando a figura aparece
+  const tracos = fig.querySelectorAll('.desenha');
+  tracos.forEach(t => t.style.setProperty('--len', Math.ceil(t.getTotalLength()) + 1));
+  new IntersectionObserver((es, io) => es.forEach(e => {
+    if (e.isIntersecting){ tracos.forEach(t => t.classList.add('vai')); io.disconnect(); }
+  }), {threshold:.3}).observe(fig);
 </script>
 </body>
 </html>

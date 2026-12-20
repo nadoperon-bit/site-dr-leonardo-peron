@@ -1,5 +1,5 @@
 /* Modal de pré-agendamento — Dr. Leonardo Peron (site estático)
-   Sem dependências. Sem localStorage/sessionStorage. Nada sensível é gravado no navegador. */
+   Sem dependências. Nada é gravado no navegador: os dados vivem apenas em memória. */
 (function () {
   'use strict';
 
@@ -79,10 +79,12 @@
     payment: null,
     insurance: '',
     period: '',
-    step: 1,
     sending: false,
     lastSafe: null
   };
+
+  /* Atribuição de campanha (UTM) — apenas em memória, capturada da URL ao abrir. */
+  var attribution = { utmSource: '', utmMedium: '', utmCampaign: '', landingPage: '' };
 
   var els = null;
   var lastFocused = null;
@@ -92,36 +94,58 @@
   function digitsOnly(v) { return String(v || '').replace(/\D/g, ''); }
   function waLink(text) { return WA_BASE + '?text=' + encodeURIComponent(text); }
 
+  function sanitizeToken(v, max) {
+    var s = String(v || '');
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s
+      .replace(/\s+/g, '-')
+      .replace(/[^a-zA-Z0-9._-]/g, '')
+      .slice(0, max);
+  }
+
+  function sanitizePath(v, max) {
+    var s = String(v || '').split(/[?#]/)[0].trim();
+    if (!s || s.charAt(0) !== '/' || s.indexOf('..') !== -1) return '';
+    s = s.replace(/[^a-zA-Z0-9/._-]/g, '').slice(0, max);
+    return s.charAt(0) === '/' ? s : '';
+  }
+
+  function captureAttribution() {
+    var qs = '';
+    var path = '';
+    try {
+      qs = window.location.search || '';
+      path = window.location.pathname || '';
+    } catch (e) { qs = ''; path = ''; }
+    var params = null;
+    try { params = new URLSearchParams(qs); } catch (e) { params = null; }
+    function get(name) {
+      if (!params) return '';
+      return sanitizeToken(params.get(name) || '', 64);
+    }
+    attribution = {
+      utmSource: get('utm_source'),
+      utmMedium: get('utm_medium'),
+      utmCampaign: get('utm_campaign'),
+      landingPage: sanitizePath(path, 160)
+    };
+  }
+
+  function getAttributionPayload() {
+    var out = {};
+    if (attribution.utmSource) out.utmSource = attribution.utmSource;
+    if (attribution.utmMedium) out.utmMedium = attribution.utmMedium;
+    if (attribution.utmCampaign) out.utmCampaign = attribution.utmCampaign;
+    if (attribution.landingPage) out.landingPage = attribution.landingPage;
+    return out;
+  }
+
   function maskPhone(v) {
     var d = digitsOnly(v).slice(0, 11);
     if (d.length <= 2) return d.length ? '(' + d : '';
     if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
     if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
     return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
-  }
-
-  function maskCpf(v) {
-    var d = digitsOnly(v).slice(0, 11);
-    var out = d.slice(0, 3);
-    if (d.length > 3) out += '.' + d.slice(3, 6);
-    if (d.length > 6) out += '.' + d.slice(6, 9);
-    if (d.length > 9) out += '-' + d.slice(9, 11);
-    return out;
-  }
-
-  function isValidCpf(v) {
-    var c = digitsOnly(v);
-    if (c.length !== 11) return false;
-    if (/^(\d)\1{10}$/.test(c)) return false;
-    var i, sum, mod;
-    for (i = 0; i < 2; i++) {
-      sum = 0;
-      for (var j = 0; j < 9 + i; j++) sum += parseInt(c.charAt(j), 10) * (10 + i - j);
-      mod = (sum * 10) % 11;
-      if (mod === 10) mod = 0;
-      if (mod !== parseInt(c.charAt(9 + i), 10)) return false;
-    }
-    return true;
   }
 
   function parseIsoDate(iso) {
@@ -175,84 +199,62 @@
         '<div class="agm-body">' +
           '<div class="agm-alert agm-alert-error" data-agm-error role="alert" hidden></div>' +
 
-          /* PASSO 1 */
-          '<div data-agm-step="1">' +
+          '<form data-agm-form novalidate autocomplete="on">' +
             '<fieldset class="agm-group">' +
-              '<legend class="agm-legend">1. Onde prefere ser atendido?</legend>' +
+              '<legend class="agm-legend">Onde prefere ser atendido?</legend>' +
               '<div class="agm-grid2" data-agm-locations></div>' +
             '</fieldset>' +
             '<fieldset class="agm-group" data-agm-payment-group>' +
-              '<legend class="agm-legend">2. Forma de atendimento</legend>' +
+              '<legend class="agm-legend">Forma de atendimento</legend>' +
               '<div class="agm-chips" data-agm-payments></div>' +
               '<p class="agm-note" data-agm-payment-note hidden></p>' +
             '</fieldset>' +
             '<div class="agm-field" data-agm-insurance-field hidden>' +
-              '<label for="agm-insurance" data-agm-insurance-label>Convênio</label>' +
+              '<label for="agm-insurance" data-agm-insurance-label>Qual convênio?</label>' +
               '<select class="agm-select" id="agm-insurance" data-agm-insurance autocomplete="off"></select>' +
               '<p class="agm-note" data-agm-insurance-note hidden></p>' +
             '</div>' +
             '<fieldset class="agm-group" data-agm-period-group>' +
-              '<legend class="agm-legend" data-agm-period-legend>3. Melhor dia/turno</legend>' +
+              '<legend class="agm-legend" data-agm-period-legend>Melhor dia/turno</legend>' +
               '<div class="agm-chips" data-agm-periods></div>' +
             '</fieldset>' +
             '<p class="agm-note" data-agm-otovix-note hidden>Unidade Otovix Vila Velha <b>em breve</b>. Deixe seus dados para entrarmos em contato quando abrirmos.</p>' +
-            '<div class="agm-actions">' +
-              '<button type="button" class="agm-btn agm-btn-primary agm-btn-block" data-agm-next>Continuar</button>' +
+            '<div class="agm-field">' +
+              '<label for="agm-name">Nome completo <span class="req" aria-hidden="true">*</span></label>' +
+              '<input class="agm-input" id="agm-name" name="patientName" type="text" autocomplete="name" required minlength="3" maxlength="120" placeholder="Como está no documento">' +
             '</div>' +
-          '</div>' +
-
-          /* PASSO 2 */
-          '<div data-agm-step="2" hidden>' +
-            '<button type="button" class="agm-back-link" data-agm-back>← Voltar e alterar local ou horário</button>' +
-            '<div class="agm-summary" data-agm-summary></div>' +
-            '<p class="agm-note agm-note-warn" data-agm-step2-otovix hidden>Pedido para a <b>lista de espera do Otovix Vila Velha (em breve)</b>. Avisaremos no WhatsApp quando abrirmos.</p>' +
-            '<form data-agm-form novalidate autocomplete="on">' +
-              '<div class="agm-field">' +
-                '<label for="agm-name">Nome completo <span class="req" aria-hidden="true">*</span></label>' +
-                '<input class="agm-input" id="agm-name" name="patientName" type="text" autocomplete="name" required minlength="3" maxlength="120" placeholder="Como está no documento">' +
-              '</div>' +
+            '<div class="agm-grid2">' +
               '<div class="agm-field">' +
                 '<label for="agm-whatsapp">WhatsApp com DDD <span class="req" aria-hidden="true">*</span></label>' +
                 '<input class="agm-input" id="agm-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(27) 99999-9999" maxlength="16">' +
               '</div>' +
-              '<div class="agm-grid2">' +
-                '<div class="agm-field">' +
-                  '<label for="agm-birth">Data de nascimento <span class="req" aria-hidden="true">*</span></label>' +
-                  '<input class="agm-input" id="agm-birth" name="birthDate" type="date" max="' + todayIso() + '" required>' +
-                '</div>' +
-                '<div class="agm-field">' +
-                  '<label for="agm-cpf">CPF <span class="req" aria-hidden="true">*</span></label>' +
-                  '<input class="agm-input" id="agm-cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" required placeholder="000.000.000-00" maxlength="14">' +
-                '</div>' +
-              '</div>' +
-              '<div class="agm-field" data-agm-guardian-field hidden>' +
-                '<label for="agm-guardian">Nome do responsável <span class="req" aria-hidden="true">*</span></label>' +
-                '<input class="agm-input" id="agm-guardian" name="guardianName" type="text" autocomplete="off" minlength="3" maxlength="120" placeholder="Mãe, pai ou responsável legal">' +
-                '<span class="agm-hint" data-agm-guardian-hint></span>' +
-              '</div>' +
               '<div class="agm-field">' +
-                '<label for="agm-address">Endereço completo <span class="req" aria-hidden="true">*</span></label>' +
-                '<textarea class="agm-input" id="agm-address" name="address" rows="2" autocomplete="street-address" required minlength="5" maxlength="240" placeholder="Rua, número, bairro, cidade"></textarea>' +
+                '<label for="agm-birth">Data de nascimento <span class="req" aria-hidden="true">*</span></label>' +
+                '<input class="agm-input" id="agm-birth" name="birthDate" type="date" max="' + todayIso() + '" required>' +
               '</div>' +
-              '<div class="agm-field" data-agm-card-field hidden>' +
-                '<label for="agm-card">Número da carteirinha do convênio <span class="opt">(opcional)</span></label>' +
-                '<input class="agm-input" id="agm-card" name="insuranceCard" type="text" autocomplete="off" maxlength="60" placeholder="Se tiver em mãos">' +
-              '</div>' +
-              '<input class="agm-hp" type="text" name="website" data-agm-website tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="">' +
-              '<label class="agm-check">' +
-                '<input type="checkbox" name="lgpdConsent" data-agm-lgpd required>' +
-                '<span>Autorizo o uso destes dados exclusivamente para o agendamento da minha consulta com o Dr. Leonardo Peron.</span>' +
-              '</label>' +
-              '<div class="agm-actions">' +
-                '<button type="submit" class="agm-btn agm-btn-primary agm-btn-block" data-agm-submit>Enviar pedido de agendamento</button>' +
-              '</div>' +
-              '<div class="agm-actions" data-agm-error-actions hidden>' +
-                '<a class="agm-btn agm-btn-wa agm-btn-block" data-agm-wa-fallback href="' + waLink(WA_DEFAULT_TEXT) + '" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>' +
-              '</div>' +
-            '</form>' +
-          '</div>' +
+            '</div>' +
+            '<div class="agm-field" data-agm-guardian-field hidden>' +
+              '<label for="agm-guardian">Nome do responsável <span class="req" aria-hidden="true">*</span></label>' +
+              '<input class="agm-input" id="agm-guardian" name="guardianName" type="text" autocomplete="off" minlength="3" maxlength="120" placeholder="Mãe, pai ou responsável legal">' +
+              '<span class="agm-hint" data-agm-guardian-hint></span>' +
+            '</div>' +
+            '<div class="agm-field" data-agm-card-field hidden>' +
+              '<label for="agm-card">Número da carteirinha do convênio <span class="opt">(opcional)</span></label>' +
+              '<input class="agm-input" id="agm-card" name="insuranceCard" type="text" autocomplete="off" maxlength="60" placeholder="Se tiver em mãos">' +
+            '</div>' +
+            '<input class="agm-hp" type="text" name="website" data-agm-website tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="">' +
+            '<label class="agm-check">' +
+              '<input type="checkbox" name="lgpdConsent" data-agm-lgpd required>' +
+              '<span>Autorizo o uso destes dados exclusivamente para o agendamento da minha consulta com o Dr. Leonardo Peron.</span>' +
+            '</label>' +
+            '<div class="agm-actions">' +
+              '<button type="submit" class="agm-btn agm-btn-primary agm-btn-block" data-agm-submit>Enviar pedido de agendamento</button>' +
+            '</div>' +
+            '<div class="agm-actions" data-agm-error-actions hidden>' +
+              '<a class="agm-btn agm-btn-wa agm-btn-block" data-agm-wa-fallback href="' + waLink(WA_DEFAULT_TEXT) + '" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>' +
+            '</div>' +
+          '</form>' +
 
-          /* SUCESSO */
           '<div class="agm-success" data-agm-step="success" hidden>' +
             '<div class="agm-success-ico" aria-hidden="true">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' +
@@ -267,10 +269,7 @@
         '</div>' +
         '<div class="agm-foot">' +
           '<a class="agm-wa-link" data-agm-wa-link href="' + waLink(WA_DEFAULT_TEXT) + '" target="_blank" rel="noopener">Prefiro falar direto no WhatsApp</a>' +
-          '<div class="agm-steps-dots" data-agm-dots aria-hidden="true">' +
-            '<span class="agm-step-dot" data-agm-dot="1" aria-current="step">1</span>' +
-            '<span>de 2</span>' +
-          '</div>' +
+          '<div class="agm-steps-dots" data-agm-dots aria-hidden="true">Terças e quintas · resposta pelo WhatsApp</div>' +
         '</div>' +
       '</div>';
 
@@ -280,8 +279,6 @@
       root: root,
       dialog: root.querySelector('.agm-dialog'),
       error: root.querySelector('[data-agm-error]'),
-      step1: root.querySelector('[data-agm-step="1"]'),
-      step2: root.querySelector('[data-agm-step="2"]'),
       success: root.querySelector('[data-agm-step="success"]'),
       locations: root.querySelector('[data-agm-locations]'),
       paymentGroup: root.querySelector('[data-agm-payment-group]'),
@@ -295,19 +292,13 @@
       periodLegend: root.querySelector('[data-agm-period-legend]'),
       periods: root.querySelector('[data-agm-periods]'),
       otovixNote: root.querySelector('[data-agm-otovix-note]'),
-      nextBtn: root.querySelector('[data-agm-next]'),
-      backBtn: root.querySelector('[data-agm-back]'),
-      summary: root.querySelector('[data-agm-summary]'),
-      step2Otovix: root.querySelector('[data-agm-step2-otovix]'),
       form: root.querySelector('[data-agm-form]'),
       name: root.querySelector('#agm-name'),
       whatsapp: root.querySelector('#agm-whatsapp'),
       birth: root.querySelector('#agm-birth'),
-      cpf: root.querySelector('#agm-cpf'),
       guardianField: root.querySelector('[data-agm-guardian-field]'),
       guardian: root.querySelector('#agm-guardian'),
       guardianHint: root.querySelector('[data-agm-guardian-hint]'),
-      address: root.querySelector('#agm-address'),
       cardField: root.querySelector('[data-agm-card-field]'),
       card: root.querySelector('#agm-card'),
       website: root.querySelector('[data-agm-website]'),
@@ -319,8 +310,7 @@
       protocol: root.querySelector('[data-agm-protocol]'),
       waSuccess: root.querySelector('[data-agm-wa-success]'),
       waLink: root.querySelector('[data-agm-wa-link]'),
-      dots: root.querySelector('[data-agm-dots]'),
-      dot1: root.querySelector('[data-agm-dot="1"]')
+      dots: root.querySelector('[data-agm-dots]')
     };
 
     bindEvents();
@@ -341,22 +331,6 @@
       if (e.key === 'Tab') trapFocus(e);
     });
 
-    els.nextBtn.addEventListener('click', function () {
-      if (validateStep1()) {
-        clearError();
-        state.step = 2;
-        render();
-        focusFirstIn(els.step2);
-      }
-    });
-
-    els.backBtn.addEventListener('click', function () {
-      clearError();
-      state.step = 1;
-      render();
-      focusFirstIn(els.step1);
-    });
-
     els.insurance.addEventListener('change', function () {
       state.insurance = this.value;
       clearError();
@@ -368,17 +342,11 @@
       if (pos) { try { this.setSelectionRange(this.value.length, this.value.length); } catch (err) {} }
       this.setCustomValidity('');
     });
-    els.cpf.addEventListener('input', function () {
-      var pos = this.selectionStart === this.value.length;
-      this.value = maskCpf(this.value);
-      if (pos) { try { this.setSelectionRange(this.value.length, this.value.length); } catch (err) {} }
-      this.setCustomValidity('');
-    });
     els.birth.addEventListener('change', updateGuardian);
     els.birth.addEventListener('input', updateGuardian);
     els.name.addEventListener('input', function () { this.setCustomValidity(''); });
     els.guardian.addEventListener('input', function () { this.setCustomValidity(''); });
-    els.address.addEventListener('input', function () { this.setCustomValidity(''); });
+    els.lgpd.addEventListener('change', function () { this.setCustomValidity(''); });
 
     els.form.addEventListener('submit', handleSubmit);
   }
@@ -472,7 +440,7 @@
       } else if (loc.id === 'coolmeia_serra' && state.payment === 'convenio') {
         pNote = 'Convênios da unidade Serra em confirmação — validamos antes de marcar. Se não for aceito, oferecemos particular com recibo para reembolso.';
       } else if (loc.id === 'meridional_vitoria') {
-        pNote = 'Consulta particular no Meridional Vitória: <b>R$ 350</b>.';
+        pNote = 'Consulta particular no Meridional Vitória: <b>R$ 350</b> com recibo/nota fiscal para reembolso.';
       }
     }
     if (pNote) { els.paymentNote.innerHTML = pNote; els.paymentNote.hidden = false; }
@@ -514,7 +482,7 @@
       els.periods.innerHTML = '';
     } else {
       els.periodGroup.hidden = false;
-      els.periodLegend.textContent = '3. ' + loc.periodLabel;
+      els.periodLegend.textContent = loc.periodLabel;
       els.periods.innerHTML = '';
       loc.periods.forEach(function (p) {
         var b = document.createElement('button');
@@ -534,40 +502,14 @@
 
     // Otovix
     els.otovixNote.hidden = !(loc && loc.waitlist);
-    els.nextBtn.textContent = (loc && loc.waitlist) ? 'Entrar na lista de espera' : 'Continuar';
+    els.submit.textContent = (loc && loc.waitlist) ? 'Entrar na lista de espera' : 'Enviar pedido de agendamento';
 
-    // passo 2
-    els.step1.hidden = state.step !== 1;
-    els.step2.hidden = state.step !== 2;
-    els.success.hidden = state.step !== 'success';
-    els.dots.style.visibility = state.step === 'success' ? 'hidden' : 'visible';
-    els.dot1.setAttribute('aria-current', state.step === 2 ? '' : 'step');
-    els.waLink.style.visibility = state.step === 'success' ? 'hidden' : 'visible';
+    // carteirinha
+    var showCard = !!(loc && !loc.waitlist && state.payment === 'convenio');
+    els.cardField.hidden = !showCard;
+    if (!showCard) els.card.value = '';
 
-    if (loc && state.step === 2) {
-      var payTxt = loc.waitlist ? 'Lista de espera' : (PAYMENT_LABEL[state.payment] || '');
-      if (state.payment === 'convenio' && state.insurance) payTxt += ' · ' + state.insurance;
-      els.summary.innerHTML = '';
-      var lines = [
-        ['Local', loc.label + (loc.waitlist ? ' (em breve)' : '')],
-        ['Atendimento', payTxt],
-        ['Dia/turno', loc.waitlist ? 'Avisar quando abrir' : state.period]
-      ];
-      lines.forEach(function (pair) {
-        var div = document.createElement('div');
-        var b = document.createElement('b');
-        b.textContent = pair[0] + ': ';
-        div.appendChild(b);
-        div.appendChild(document.createTextNode(pair[1]));
-        els.summary.appendChild(div);
-      });
-      els.step2Otovix.hidden = !loc.waitlist;
-
-      var showCard = !loc.waitlist && state.payment === 'convenio';
-      els.cardField.hidden = !showCard;
-      if (!showCard) els.card.value = '';
-      updateGuardian();
-    }
+    updateGuardian();
   }
 
   function updateGuardian() {
@@ -594,11 +536,10 @@
     if (!els) return;
     els.error.hidden = true;
     els.error.textContent = '';
-    els.success.hidden = state.step !== 'success';
     if (els.errorActions) els.errorActions.hidden = true;
   }
 
-  function validateStep1() {
+  function validateSelection() {
     var loc = state.loc ? LOCATIONS[state.loc] : null;
     if (!loc) { showError('Escolha onde prefere ser atendido.'); return false; }
     if (!loc.waitlist) {
@@ -634,12 +575,6 @@
     );
     var age = ageInYears(els.birth.value);
     els.birth.setCustomValidity((age === null || age < 0) ? 'Informe uma data de nascimento válida.' : '');
-    var cpf = digitsOnly(els.cpf.value);
-    els.cpf.setCustomValidity(isValidCpf(cpf) ? '' : 'CPF inválido. Confira os números.');
-    var addrVal = els.address.value.replace(/\s*\r?\n\s*/g, ', ').trim();
-    els.address.setCustomValidity(
-      addrVal.length >= 5 && addrVal.length <= 240 ? '' : 'Informe o endereço completo: rua, número, bairro e cidade.'
-    );
     var guardianVal = els.guardian.value.trim();
     if (!els.guardianField.hidden) {
       els.guardian.setCustomValidity(
@@ -651,9 +586,7 @@
     if (typeof els.form.reportValidity === 'function') {
       if (!els.form.reportValidity()) return false;
     }
-    // checagem defensiva extra
-    if (nameVal.length < 3 || nameVal.length > 120 || !isValidBrWhatsapp(wa) || age === null || age < 0 ||
-        !isValidCpf(cpf) || addrVal.length < 5 || addrVal.length > 240 || !els.lgpd.checked) return false;
+    if (nameVal.length < 3 || nameVal.length > 120 || !isValidBrWhatsapp(wa) || age === null || age < 0 || !els.lgpd.checked) return false;
     if (!els.guardianField.hidden && (guardianVal.length < 3 || guardianVal.length > 120)) return false;
     return true;
   }
@@ -664,7 +597,7 @@
     var age = ageInYears(els.birth.value);
     var isPediatric = age !== null && age >= 0 && age <= 12;
     var isConvenio = !loc.waitlist && state.payment === 'convenio';
-    return {
+    var payload = {
       location: loc.id,
       paymentType: loc.waitlist ? 'particular' : state.payment,
       insuranceName: isConvenio ? state.insurance : '',
@@ -673,12 +606,13 @@
       patientName: els.name.value.trim(),
       whatsapp: digitsOnly(els.whatsapp.value),
       birthDate: els.birth.value,
-      cpf: digitsOnly(els.cpf.value),
-      address: els.address.value.replace(/\s*\r?\n\s*/g, ', ').trim(),
       guardianName: isPediatric ? els.guardian.value.trim() : '',
       lgpdConsent: true,
       website: els.website.value
     };
+    var attr = getAttributionPayload();
+    if (Object.keys(attr).length) payload.attribution = attr;
+    return payload;
   }
 
   function buildSafeSummary(payload) {
@@ -704,7 +638,7 @@
   function handleSubmit(e) {
     e.preventDefault();
     if (state.sending) return;
-    if (!validateStep1()) { state.step = 1; render(); return; }
+    if (!validateSelection()) return;
     if (!validateForm()) return;
 
     var payload = buildPayload();
@@ -771,11 +705,10 @@
     });
     els.birth.setCustomValidity('');
     els.whatsapp.setCustomValidity('');
-    els.cpf.setCustomValidity('');
     els.name.setCustomValidity('');
-    els.address.setCustomValidity('');
     els.guardian.setCustomValidity('');
     els.guardian.required = false;
+    els.lgpd.setCustomValidity('');
     els.error.hidden = true;
     els.error.textContent = '';
     els.errorActions.hidden = true;
@@ -785,7 +718,10 @@
     state.insurance = '';
     state.period = '';
     state.lastSafe = null;
-    state.step = 'success';
+
+    els.form.hidden = true;
+    els.success.hidden = false;
+    els.waLink.style.visibility = 'hidden';
 
     if (protocol) {
       els.protocol.textContent = 'Protocolo #' + protocol;
@@ -796,7 +732,6 @@
       els.protocol.textContent = '';
       els.waSuccess.href = waLink('Olá! Acabei de enviar um pedido de agendamento pelo site.');
     }
-    render();
     try { els.successTitle.focus(); } catch (e) {}
   }
 
@@ -820,11 +755,6 @@
   }
 
   /* ---------- abertura / foco ---------- */
-  function focusFirstIn(container) {
-    var target = container.querySelector('input:not([type="hidden"]):not([tabindex="-1"]), select, textarea, button, a[href]');
-    if (target) { try { target.focus(); } catch (e) {} }
-  }
-
   function getFocusable() {
     if (!els) return [];
     return Array.prototype.filter.call(
@@ -847,25 +777,32 @@
   function open(opts) {
     build();
     lastFocused = document.activeElement;
-    state.step = 1;
+    captureAttribution();
     state.sending = false;
+    state.loc = null;
+    state.payment = null;
+    state.insurance = '';
+    state.period = '';
+    state.lastSafe = null;
     els.error.hidden = true;
     els.error.textContent = '';
     els.errorActions.hidden = true;
     els.success.hidden = true;
+    els.form.hidden = false;
+    els.waLink.style.visibility = 'visible';
     els.protocol.hidden = true;
+    els.protocol.textContent = '';
     els.submit.disabled = false;
-    els.submit.textContent = 'Enviar pedido de agendamento';
-    // reseta os dados do formulário a cada abertura
     try { els.form.reset(); } catch (e) {}
     els.guardianField.hidden = true;
     els.guardian.required = false;
     els.card.value = '';
-    if (!state.loc) state.step = 1;
+    els.cardField.hidden = true;
+    updateGuardian();
 
     var preset = opts && opts.location && LOCATIONS[opts.location] ? opts.location : null;
+    renderLocations();
     if (preset) {
-      state.loc = null;
       selectLocation(preset);
     } else {
       render();
@@ -877,8 +814,6 @@
     if (els.dialog && els.dialog.focus) {
       try { els.dialog.focus({ preventScroll: true }); } catch (e) { els.dialog.focus(); }
     }
-    renderLocations();
-    render();
   }
 
   function close() {
@@ -886,18 +821,18 @@
     els.root.hidden = true;
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
-    // limpa dados da memória ao fechar
     if (els.form) {
       try { els.form.reset(); } catch (e) {}
+      els.form.hidden = false;
       els.birth.setCustomValidity('');
       els.whatsapp.setCustomValidity('');
-      els.cpf.setCustomValidity('');
       els.name.setCustomValidity('');
-      els.address.setCustomValidity('');
       els.guardian.setCustomValidity('');
+      els.lgpd.setCustomValidity('');
     }
     state.loc = null; state.payment = null; state.insurance = ''; state.period = '';
-    state.lastSafe = null; state.step = 1; state.sending = false;
+    state.lastSafe = null; state.sending = false;
+    attribution = { utmSource: '', utmMedium: '', utmCampaign: '', landingPage: '' };
     if (lastFocused && typeof lastFocused.focus === 'function') {
       try { lastFocused.focus({ preventScroll: true }); } catch (e) { try { lastFocused.focus(); } catch (e2) {} }
     }

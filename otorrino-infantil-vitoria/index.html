@@ -141,6 +141,11 @@
         <button type="button" class="ed-btn ed-btn-ghost" data-agendar data-agendar-local="domiciliar">Agendar em casa (Grande Vitória)</button>
       </div>
       <p class="ed-cta-note">Adultos e crianças · Convênios ou particular R$ 350 no consultório · Em casa: particular.</p>
+      <ul class="ed-kpis" aria-label="Resumo do atendimento">
+        <li><b>Adultos e crianças</b><span>Ouvido, nariz e garganta</span></li>
+        <li><b>Terças, 13h–&#8288;17h</b><span>Meridional Vitória, com hora marcada</span></li>
+        <li><b>R$ 350 ou em casa</b><span>Particular no consultório (também convênios) · visita particular</span></li>
+      </ul>
     </header>
 
     <div class="ed-body">
@@ -151,31 +156,102 @@
     <section class="ed-sec" aria-labelledby="motivos-title">
       <p class="ed-sec-label">Motivos de consulta</p>
       <h2 id="motivos-title">O que mais leva crianças ao otorrino</h2>
-      <div class="ed-grid ed-grid-2">
-        <div class="ed-item">
-          <h3>Otite de repetição</h3>
-          <p>Infecções de ouvido recorrentes, dor e febre frequentes ou secreção pelo ouvido. A avaliação verifica fatores de risco, audição e se há necessidade de tratamento específico ou acompanhamento mais próximo.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Otite serosa (líquido no ouvido)</h3>
-          <p>Líquido no ouvido médio sem infecção aguda, muitas vezes sem dor. Pode causar audição abafada e atrapalhar a <strong>fala e o desempenho escolar</strong>. O diagnóstico é feito pelo exame do ouvido e, quando indicado, por avaliação audiológica.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Adenoide e amígdalas</h3>
-          <p>Aumento da adenoide (na parte de trás do nariz) e das amígdalas pode obstruir a respiração e favorecer infecções. O médico avalia o tamanho, o impacto e a resposta ao tratamento clínico.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Respiração bucal</h3>
-          <p>Boca aberta durante o dia ou no sono, lábios ressecados, olheiras, sono agitado e alterações de desenvolvimento facial. A causa pode estar no nariz (rinite, adenoide) e precisa ser identificada.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Ronco e pausas no sono</h3>
-          <p>Ronco frequente, respiração pela boca, sono agitado e pausas percebidas por quem cuida podem indicar apneia obstrutiva do sono infantil. Merecem avaliação médica, especialmente quando há sonolência ou queda no rendimento.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Sangramento nasal</h3>
-          <p>Epistaxe de repetição em crianças é comum, geralmente ligada a ressecamento, rinite ou trauma digital. Quando é frequente, volumosa ou surge com outros sinais, precisa de avaliação.</p>
-        </div>
+      <div class="ed-wide ed-split" data-ed-interactive>
+        <figure class="ed-figure">
+          <svg class="ed-svg" viewBox="-20 30 460 448" role="group" aria-label="Corte do perfil de uma criança, com detalhe do ouvido médio e da tuba auditiva">
+            <!-- perfil infantil em corte -->
+            <path class="s-contorno" d="M 150 448 C 150 404 146 374 132 352 C 98 322 74 270 74 206 C 74 106 142 44 228 44 C 310 44 362 104 362 176 C 362 194 356 204 352 212 C 357 224 372 238 382 248 C 386 256 380 262 370 262 C 362 262 356 263 354 266 C 356 272 364 276 362 284 C 360 289 354 290 354 293 C 362 297 362 307 352 311 C 349 315 350 319 353 323 C 359 335 351 349 336 353 C 322 356 308 355 298 359 C 291 372 292 386 294 398 C 293 414 292 430 294 448"/>
+            <path class="s-aux" d="M 350 212 C 320 204 290 204 264 212 C 250 218 240 232 237 250"/>
+            <path class="s-aux" d="M 328 198 C 334 193 343 193 349 199 M 326 184 C 334 179 345 179 353 185"/>
+            <!-- nariz e cornetos -->
+            <path class="s-aux" d="M 362 242 C 340 218 310 214 282 220"/>
+            <path class="s-aux" d="M 340 232 C 326 224 310 224 298 232 C 310 238 328 238 340 232 Z"/>
+            <path class="s-aux" d="M 346 252 C 330 243 308 243 294 252 C 308 260 332 260 346 252 Z"/>
+            <path class="s-aux" d="M 353 270 C 330 268 310 268 290 270"/>
+            <!-- adenoide e amígdala -->
+            <path class="s-anat s-cheio" data-ed-target="3" d="M 263 221 C 277 222 284 237 276 247 C 268 255 258 249 255 240 C 253 230 255 222 263 221 Z"/>
+            <ellipse class="s-anat s-cheio" data-ed-target="3" cx="266" cy="318" rx="7" ry="11"/>
+            <!-- palato mole, língua e via aérea do sono -->
+            <path class="s-anat" data-ed-target="5" d="M 290 270 C 276 272 265 282 263 296 C 263 304 270 305 272 298 C 274 288 280 280 291 277"/>
+            <path class="s-anat" data-ed-target="5" d="M 346 307 C 336 292 318 285 300 286 C 286 288 278 298 276 312 C 274 326 274 340 278 350"/>
+            <path class="s-aux" d="M 250 228 C 247 262 248 320 252 360 C 255 392 258 420 259 448"/>
+            <path class="s-anat s-dash" data-ed-target="5" d="M 258 258 C 254 290 256 330 264 362 C 270 388 272 420 273 448"/>
+            <path class="s-aux" d="M 278 356 C 270 348 266 340 267 332 C 272 338 276 344 284 351"/>
+            <path class="s-aux" d="M 286 368 C 288 392 286 420 285 448"/>
+            <!-- respiração pela boca -->
+            <path class="s-anat" data-ed-target="4" d="M 410 290 C 398 286 390 294 378 292 C 372 291 368 293 364 294 M 372 288 L 363 294 L 372 300"/>
+            <path class="s-anat" data-ed-target="4" d="M 408 304 C 396 302 388 308 374 305"/>
+            <!-- sangramento nasal -->
+            <path class="s-anat s-cheio" data-ed-target="6" d="M 366 244 C 370 250 374 255 370 259 C 366 262 361 259 362 254 C 363 250 365 247 366 244 Z"/>
+            <!-- ouvido no perfil, tuba e detalhe ampliado -->
+            <path class="s-contorno" d="M 184 240 C 170 228 156 240 158 256 C 160 270 168 270 169 280 C 172 292 188 288 188 276 M 181 246 C 171 241 165 250 169 260"/>
+            <path class="s-anat s-dash on" data-ed-target="1 2" d="M 188 253 C 210 251 232 244 252 237"/>
+            <path class="s-guia" d="M 82 302 L 158 264"/>
+            <g transform="translate(58 372)">
+              <circle class="s-moldura" r="74"/>
+              <path class="s-contorno" d="M -73 -13 C -56 -11 -40 -18 -22 -15 M -72 16 C -56 17 -42 10 -24 17"/>
+              <path class="s-anat on" data-ed-target="1 2" d="M -22 -15 C -10 -32 18 -30 25 -13 C 31 2 25 18 11 25 C 0 30 -14 26 -24 17"/>
+              <path class="s-anat s-cheio" data-ed-target="2" d="M -20 5 C -8 0 8 10 26 4 C 23 16 16 23 8 26 C -4 29 -16 23 -23 17 C -20 14 -19 10 -20 5 Z"/>
+              <path class="s-anat on" data-ed-target="1" d="M -22 -15 C -13 -5 -15 6 -24 17"/>
+              <path class="s-aux" d="M -17 0 L -5 -16 C -1 -20 6 -16 6 -11 L 17 -8"/>
+              <path class="s-aux" d="M 32 -10 C 30 -31 60 -34 63 -14 C 65 2 44 8 40 -6 C 38 -17 52 -20 53 -11"/>
+              <path class="s-anat" data-ed-target="1 2" d="M 12 25 C 24 40 40 52 62 60 M 23 16 C 36 30 52 40 72 44"/>
+            </g>
+            <text class="s-label s-mid" x="58" y="468">ouvido médio e tuba</text>
+            <!-- linhas-guia e números -->
+            <path class="s-guia on" data-ed-target="1" d="M 17 288 L 36 366"/>
+            <path class="s-guia" data-ed-target="2" d="M 176 434 L 68 388"/>
+            <path class="s-guia" data-ed-target="3" d="M 208 196 L 258 228"/>
+            <path class="s-guia" data-ed-target="4" d="M 411 326 L 392 303"/>
+            <path class="s-guia" data-ed-target="5" d="M 217 346 L 258 346"/>
+            <path class="s-guia" data-ed-target="6" d="M 408 204 L 372 244"/>
+            <g class="s-ponto on" data-ed-target="1"><circle class="alvo" cx="14" cy="276" r="24"/><circle class="anel" cx="14" cy="276" r="13"/><text class="num" x="14" y="276">1</text></g>
+            <g class="s-ponto" data-ed-target="2"><circle class="alvo" cx="188" cy="440" r="24"/><circle class="anel" cx="188" cy="440" r="13"/><text class="num" x="188" y="440">2</text></g>
+            <g class="s-ponto" data-ed-target="3"><circle class="alvo" cx="197" cy="188" r="24"/><circle class="anel" cx="197" cy="188" r="13"/><text class="num" x="197" y="188">3</text></g>
+            <g class="s-ponto" data-ed-target="4"><circle class="alvo" cx="420" cy="336" r="24"/><circle class="anel" cx="420" cy="336" r="13"/><text class="num" x="420" y="336">4</text></g>
+            <g class="s-ponto" data-ed-target="5"><circle class="alvo" cx="204" cy="346" r="24"/><circle class="anel" cx="204" cy="346" r="13"/><text class="num" x="204" y="346">5</text></g>
+            <g class="s-ponto" data-ed-target="6"><circle class="alvo" cx="418" cy="194" r="24"/><circle class="anel" cx="418" cy="194" r="13"/><text class="num" x="418" y="194">6</text></g>
+          </svg>
+          <figcaption>Esquema didático, fora de escala · toque num número para ler</figcaption>
+        </figure>
+        <ol class="ed-acc">
+          <li class="on">
+            <h3><button type="button" data-ed-trigger="1" aria-expanded="true" aria-controls="inf-1"><span class="n" aria-hidden="true">1</span><span class="t">Otite de repetição</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="inf-1"><div>
+              <p>Infecções de ouvido recorrentes, dor e febre frequentes ou secreção pelo ouvido. A avaliação verifica fatores de risco, audição e se há necessidade de tratamento específico ou acompanhamento mais próximo.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="2" aria-controls="inf-2"><span class="n" aria-hidden="true">2</span><span class="t">Otite serosa (líquido no ouvido)</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="inf-2"><div>
+              <p>Líquido no ouvido médio sem infecção aguda, muitas vezes sem dor. Pode causar audição abafada e atrapalhar a <strong>fala e o desempenho escolar</strong>. O diagnóstico é feito pelo exame do ouvido e, quando indicado, por avaliação audiológica.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="3" aria-controls="inf-3"><span class="n" aria-hidden="true">3</span><span class="t">Adenoide e amígdalas</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="inf-3"><div>
+              <p>Aumento da adenoide (na parte de trás do nariz) e das amígdalas pode obstruir a respiração e favorecer infecções. O médico avalia o tamanho, o impacto e a resposta ao tratamento clínico.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="4" aria-controls="inf-4"><span class="n" aria-hidden="true">4</span><span class="t">Respiração bucal</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="inf-4"><div>
+              <p>Boca aberta durante o dia ou no sono, lábios ressecados, olheiras, sono agitado e alterações de desenvolvimento facial. A causa pode estar no nariz (rinite, adenoide) e precisa ser identificada.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="5" aria-controls="inf-5"><span class="n" aria-hidden="true">5</span><span class="t">Ronco e pausas no sono</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="inf-5"><div>
+              <p>Ronco frequente, respiração pela boca, sono agitado e pausas percebidas por quem cuida podem indicar apneia obstrutiva do sono infantil. Merecem avaliação médica, especialmente quando há sonolência ou queda no rendimento.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="6" aria-controls="inf-6"><span class="n" aria-hidden="true">6</span><span class="t">Sangramento nasal</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="inf-6"><div>
+              <p>Epistaxe de repetição em crianças é comum, geralmente ligada a ressecamento, rinite ou trauma digital. Quando é frequente, volumosa ou surge com outros sinais, precisa de avaliação.</p>
+            </div></div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -347,6 +423,7 @@
   </div>
 </footer>
 <script src="../agendar-modal.js" defer></script>
+<script src="../editorial-ui.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "022a4b0995744d0b8488fdb86caf33b0"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

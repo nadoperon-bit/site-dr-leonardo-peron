@@ -141,6 +141,11 @@
         <button type="button" class="ed-btn ed-btn-ghost" data-agendar data-agendar-local="domiciliar">Agendar em casa (Grande Vitória)</button>
       </div>
       <p class="ed-cta-note">Terças-feiras, 13h–17h no consultório · Adultos e crianças · Sem promessa de resultado.</p>
+      <ul class="ed-kpis" aria-label="Quanto tempo duram os sintomas">
+        <li><b>7–10 dias</b><span>Quadro viral: tende a melhorar</span></li>
+        <li><b>&gt;10d ou piora</b><span>Vale avaliar</span></li>
+        <li><b>&gt;12 sem</b><span>Sinusite crônica</span></li>
+      </ul>
     </header>
 
     <div class="ed-body">
@@ -151,58 +156,78 @@
     <section class="ed-sec" aria-labelledby="diferenca-title">
       <p class="ed-sec-label">Diagnóstico prático</p>
       <h2 id="diferenca-title">Resfriado, sinusite e rinite não são a mesma coisa</h2>
-      <div class="ed-table-wrap">
-        <table class="ed-table">
-          <caption>Comparação didática dos quadros mais comuns — o médico confirma o diagnóstico no exame.</caption>
-          <thead>
-            <tr><th scope="col">Quadro</th><th scope="col">Características típicas</th><th scope="col">Conduta em geral</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Resfriado (viral)</th>
-              <td>Coriza, obstrução, espirros, dor de garganta, mal-estar; melhora em 7–10 dias</td>
-              <td>Suporte, hidratação, lavagem nasal; antibiótico não é indicado</td>
-            </tr>
-            <tr>
-              <th scope="row">Sinusite aguda viral</th>
-              <td>Semelhante ao resfriado, com pressão facial; melhora progressiva em até cerca de 10 dias</td>
-              <td>Tratamento sintomático e lavagem nasal</td>
-            </tr>
-            <tr>
-              <th scope="row">Sinusite bacteriana aguda</th>
-              <td>Piora após melhora inicial, duração maior que ~10 dias sem melhora ou início intenso com febre alta e dor facial</td>
-              <td>Avaliação médica; antibiótico quando indicado</td>
-            </tr>
-            <tr>
-              <th scope="row">Sinusite crônica</th>
-              <td>Sintomas por mais de 12 semanas, com obstrução, secreção e pressão facial</td>
-              <td>Tratamento clínico prolongado; cirurgia em casos selecionados</td>
-            </tr>
-            <tr>
-              <th scope="row">Rinite alérgica</th>
-              <td>Espirros, coceira no nariz/olhos, coriza clara, obstrução; gatilhos como poeira e ácaros</td>
-              <td>Controle de ambiente, lavagem nasal, sprays e antialérgicos conforme o caso</td>
-            </tr>
-          </tbody>
-        </table>
+      <p class="ed-sec-lead">Como os sintomas evoluem ao longo de 14 dias. Comparação didática dos quadros mais comuns — o médico confirma o diagnóstico no exame.</p>
+      <div class="ed-wide ed-split" data-ed-interactive>
+        <figure class="ed-figure">
+          <svg class="ed-svg" viewBox="0 6 448 330" role="group" aria-label="Curvas de evolução dos sintomas nasais ao longo de 14 dias">
+            <path class="s-grid" d="M 40 46 L 40 306"/>
+            <path class="s-grid" d="M 153.8 46 L 153.8 306"/>
+            <path class="s-grid" d="M 296 46 L 296 306"/>
+            <path class="s-grid" d="M 410 46 L 410 306"/>
+            <path class="s-grid" d="M 40 306 L 418 306"/>
+            <text class="s-label s-mid" x="40" y="328">Dia 1</text>
+            <text class="s-label s-mid" x="153.8" y="328">Dia 5</text>
+            <text class="s-label s-mid" x="296" y="328">Dia 10</text>
+            <text class="s-label s-mid" x="410" y="328">Dia 14</text>
+            <text class="s-label" x="20" y="24">↑ intensidade dos sintomas</text>
+            <path class="s-curve s-dash" data-ed-target="5" d="M 40 208 L 410 208"/>
+            <path class="s-curve" data-ed-target="4" d="M 40 156 C 100 148 160 162 220 153 C 280 145 340 159 410 150"/>
+            <path class="s-curve" data-ed-target="3" d="M 40 244 C 60 204 80 204 100 234 C 122 266 142 266 164 228 C 186 190 210 190 232 232 C 254 272 280 272 304 236 C 326 200 350 202 372 240 C 386 262 398 260 410 244"/>
+            <path class="s-curve on" data-ed-target="1" d="M 40 262 C 60 160 80 116 102 116 C 140 118 166 196 210 244 C 240 276 266 294 296 300"/>
+            <path class="s-curve" data-ed-target="2" d="M 40 244 C 58 140 78 90 106 90 C 136 92 148 172 180 174 C 214 176 232 84 284 80 C 330 78 372 96 410 108"/>
+            <text class="s-label s-fim" data-ed-target="2" x="264" y="60">dupla piora após o 5º dia</text>
+            <text class="s-label s-fim" data-ed-target="4" x="404" y="139">+12 semanas →</text>
+            <g class="s-ponto on" data-ed-target="1"><circle class="alvo" cx="290" cy="299" r="24"/><circle class="anel" cx="290" cy="299" r="13"/><text class="num" x="290" y="299">1</text></g>
+            <g class="s-ponto" data-ed-target="2"><circle class="alvo" cx="284" cy="80" r="24"/><circle class="anel" cx="284" cy="80" r="13"/><text class="num" x="284" y="80">2</text></g>
+            <g class="s-ponto" data-ed-target="3"><circle class="alvo" cx="134" cy="260" r="24"/><circle class="anel" cx="134" cy="260" r="13"/><text class="num" x="134" y="260">3</text></g>
+            <g class="s-ponto" data-ed-target="4"><circle class="alvo" cx="428" cy="150" r="24"/><circle class="anel" cx="428" cy="150" r="13"/><text class="num" x="428" y="150">4</text></g>
+            <g class="s-ponto" data-ed-target="5"><circle class="alvo" cx="428" cy="208" r="24"/><circle class="anel" cx="428" cy="208" r="13"/><text class="num" x="428" y="208">5</text></g>
+          </svg>
+          <figcaption>Curvas ilustrativas, sem escala e sem dados de pacientes. O exame é que confirma o diagnóstico.</figcaption>
+        </figure>
+        <ol class="ed-acc">
+          <li class="on">
+            <h3><button type="button" data-ed-trigger="1" aria-expanded="true" aria-controls="sin-1"><span class="n" aria-hidden="true">1</span><span class="t">Resfriado e sinusite viral</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="sin-1"><div>
+              <p><b>Resfriado (viral):</b> Coriza, obstrução, espirros, dor de garganta, mal-estar; melhora em 7–10 dias.</p>
+              <p><b>Conduta em geral:</b> Suporte, hidratação, lavagem nasal; antibiótico não é indicado.</p>
+              <p><b>Sinusite aguda viral:</b> Semelhante ao resfriado, com pressão facial; melhora progressiva em até cerca de 10 dias.</p>
+              <p><b>Conduta em geral:</b> Tratamento sintomático e lavagem nasal.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="2" aria-controls="sin-2"><span class="n" aria-hidden="true">2</span><span class="t">Sinusite bacteriana aguda</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="sin-2"><div>
+              <p><b>Sinusite bacteriana aguda:</b> Piora após melhora inicial, duração maior que ~10 dias sem melhora ou início intenso com febre alta e dor facial.</p>
+              <p><b>Conduta em geral:</b> Avaliação médica; antibiótico quando indicado.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="3" aria-controls="sin-3"><span class="n" aria-hidden="true">3</span><span class="t">Rinite alérgica</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="sin-3"><div>
+              <p><b>Rinite alérgica:</b> Espirros, coceira no nariz/olhos, coriza clara, obstrução; gatilhos como poeira e ácaros.</p>
+              <p><b>Conduta em geral:</b> Controle de ambiente, lavagem nasal, sprays e antialérgicos conforme o caso.</p>
+              <p><a href="../materiais/spray-nasal/">Como aplicar o spray nasal do jeito certo →</a></p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="4" aria-controls="sin-4"><span class="n" aria-hidden="true">4</span><span class="t">Sinusite crônica</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="sin-4"><div>
+              <p><b>Sinusite crônica:</b> Sintomas por mais de 12 semanas, com obstrução, secreção e pressão facial.</p>
+              <p><b>Conduta em geral:</b> Tratamento clínico prolongado; cirurgia em casos selecionados.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="5" aria-controls="sin-5"><span class="n" aria-hidden="true">5</span><span class="t">Desvio de septo e hipertrofia de cornetos</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="sin-5"><div>
+              <p>Quando o nariz vive entupido, mesmo sem resfriado, duas causas estruturais frequentes são o desvio do septo e o aumento dos cornetos.</p>
+              <p><b>Desvio de septo.</b> O septo é a “parede” que divide as narinas. Quando é torto, uma passagem pode ficar mais estreita, causando obstrução de um lado ou dos dois. Muitas pessoas têm desvio sem sintomas — só importa quando atrapalha a respiração.</p>
+              <p><b>Hipertrofia de cornetos.</b> Os cornetos são estruturas da parede lateral do nariz que aquecem e umidificam o ar. Quando aumentam (por rinite, resfriados repetidos ou uso de descongestionantes), obstruem a passagem nasal. O tratamento clínico costuma ser a primeira etapa.</p>
+            </div></div>
+          </li>
+        </ol>
       </div>
       <p class="ed-table-note">Essas são características gerais. Sintomas persistentes, que voltam sempre ou pioram merecem avaliação com otorrinolaringologista.</p>
-    </section>
-
-    <section class="ed-sec" aria-labelledby="obstrucao-title">
-      <p class="ed-sec-label">Obstrução nasal</p>
-      <h2 id="obstrucao-title">Desvio de septo e hipertrofia de cornetos</h2>
-      <p class="ed-sec-lead">Quando o nariz vive entupido, mesmo sem resfriado, duas causas estruturais frequentes são o desvio do septo e o aumento dos cornetos.</p>
-      <div class="ed-grid ed-grid-2">
-        <div class="ed-item">
-          <h3>Desvio de septo</h3>
-          <p>O septo é a “parede” que divide as narinas. Quando é torto, uma passagem pode ficar mais estreita, causando obstrução de um lado ou dos dois. Muitas pessoas têm desvio sem sintomas — só importa quando atrapalha a respiração.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Hipertrofia de cornetos</h3>
-          <p>Os cornetos são estruturas da parede lateral do nariz que aquecem e umidificam o ar. Quando aumentam (por rinite, resfriados repetidos ou uso de descongestionantes), obstruem a passagem nasal. O tratamento clínico costuma ser a primeira etapa.</p>
-        </div>
-      </div>
       <div class="ed-box">
         <span class="ed-box-kicker">Atenção</span>
         <h3>Descongestionante nasal não é tratamento de rotina</h3>
@@ -346,6 +371,7 @@
   </div>
 </footer>
 <script src="../agendar-modal.js" defer></script>
+<script src="../editorial-ui.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "022a4b0995744d0b8488fdb86caf33b0"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

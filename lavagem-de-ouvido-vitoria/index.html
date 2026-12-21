@@ -141,6 +141,11 @@
         <button type="button" class="ed-btn ed-btn-ghost" data-agendar data-agendar-local="domiciliar">Agendar em casa (Grande Vitória)</button>
       </div>
       <p class="ed-cta-note">Terças-feiras, 13h–17h no consultório · Adultos e crianças · Avaliação antes de qualquer lavagem.</p>
+      <ul class="ed-kpis" aria-label="Resumo da remoção de cera">
+        <li><b>Exame antes</b><span>Otoscopia antes de qualquer lavagem</span></li>
+        <li><b>R$ 350</b><span>Consulta particular no Meridional</span></li>
+        <li><b>R$&nbsp;700/&#8288;800</b><span>Em casa: dia útil / fim de semana, até 2 pacientes</span></li>
+      </ul>
     </header>
 
     <div class="ed-body">
@@ -152,23 +157,77 @@
       <p class="ed-sec-label">Diagnóstico antes de tudo</p>
       <h2 id="cera-title">Ouvido tampado nem sempre é cera</h2>
       <p class="ed-sec-lead">A cera (cerume) é produzida naturalmente pelo ouvido e ajuda a protegê-lo. O problema surge quando ela se acumula e forma um tampão que bloqueia a passagem do som. Mas ela não é a única explicação possível.</p>
-      <div class="ed-grid ed-grid-2">
-        <div class="ed-item">
-          <h3>Cerume (tampão de cera)</h3>
-          <p>Costuma surgir após uso de cotonete, fones de ouvido frequentes ou de forma espontânea. A audição fica abafada e pode haver zumbido ou sensação de pressão. O exame do ouvido confirma o tampão e mostra se há espaço para removê-lo.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Otite (inflamação ou infecção)</h3>
-          <p>Pode dar ouvido tampado, dor, coceira ou secreção. Ao contrário do cerume, exige tratamento específico e, em alguns casos, a lavagem é contraindicada. Por isso examinar antes é parte essencial do atendimento.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Disfunção da tuba auditiva</h3>
-          <p>Aquela sensação de ouvido cheio ao engolir, bocejar ou viajar de avião, ligada à ventilação do ouvido médio. Não melhora com lavagem de cera, porque não há cera a ser removida.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Perda auditiva súbita</h3>
-          <p>Queda da audição que aparece em horas ou dias, geralmente em um ouvido só, muitas vezes com zumbido. É uma urgência médica e precisa de avaliação imediata — não deve ser tratada como cera nem esperar para “ver se melhora”.</p>
-        </div>
+      <div class="ed-wide ed-split" data-ed-interactive>
+        <figure class="ed-figure">
+          <svg class="ed-svg" viewBox="14 40 436 302" role="group" aria-label="Corte do ouvido: orelha, canal auditivo, tímpano, ouvido médio, tuba auditiva e ouvido interno">
+            <!-- orelha externa -->
+            <path class="s-contorno" d="M 94 70 C 62 42 24 66 22 122 C 20 170 34 196 44 222 C 54 250 50 288 78 294 C 102 298 108 270 102 250 C 98 234 106 222 118 208"/>
+            <path class="s-aux" d="M 86 94 C 60 80 44 102 44 136 C 44 168 58 186 70 206"/>
+            <!-- canal auditivo -->
+            <path class="s-contorno" d="M 94 70 C 112 88 102 118 92 134 C 128 128 152 148 186 146 C 216 144 236 136 258 138"/>
+            <path class="s-contorno" d="M 118 208 C 110 196 106 188 100 180 C 134 188 156 176 188 182 C 216 188 232 198 246 200"/>
+            <path class="s-aux" d="M 92 134 C 72 134 68 148 72 164 C 76 180 88 184 100 180"/>
+            <!-- tampão de cera -->
+            <path class="s-anat s-cheio on" data-ed-target="1" d="M 166 150 C 182 145 198 150 205 160 C 213 171 204 182 190 180 C 176 184 160 179 157 168 C 153 159 156 152 166 150 Z"/>
+            <!-- tímpano, ouvido médio e ossículos -->
+            <path class="s-anat" data-ed-target="2 3" d="M 258 138 C 270 110 308 108 318 134 C 328 158 322 192 304 205 C 286 216 262 214 246 200"/>
+            <path class="s-anat" data-ed-target="2" d="M 258 138 C 250 158 244 180 246 200"/>
+            <path class="s-aux" d="M 250 168 L 272 140 C 279 134 288 139 286 147 L 300 162 L 320 168"/>
+            <!-- tuba auditiva -->
+            <path class="s-anat" data-ed-target="3" d="M 284 212 C 300 248 336 284 384 310 M 308 203 C 324 234 354 262 398 284"/>
+            <!-- ouvido interno -->
+            <g transform="translate(370 168) scale(2)">
+              <path class="s-anat" data-ed-target="4" vector-effect="non-scaling-stroke" d="M 2 -6 C 4 -22 -2 -32 -10 -30 C -18 -28 -16 -16 -10 -8"/>
+              <path class="s-anat" data-ed-target="4" vector-effect="non-scaling-stroke" d="M -10 -8 C -20 -8 -28 0 -24 10 C -20 18 -10 14 -5 6"/>
+              <path class="s-anat" data-ed-target="4" vector-effect="non-scaling-stroke" d="M -4 -2 C -12 -6 -20 -4 -18 0 C -16 4 -10 3 -4 2"/>
+              <path class="s-anat" data-ed-target="4" vector-effect="non-scaling-stroke" d="M -5 0 a 5 6.5 0 1 0 10 0 a 5 6.5 0 1 0 -10 0"/>
+              <path class="s-anat" data-ed-target="4" vector-effect="non-scaling-stroke" d="M 4 4 C 6 14 14 20 21 15 C 27 10 23 1 16 3 C 10 5 12 13 17 12 C 20 11 20 7 17 7"/>
+            </g>
+            <path class="s-aux" d="M 318 166 L 360 168"/>
+            <path class="s-aux" d="M 420 186 C 428 188 434 186 442 182 M 416 196 C 426 200 434 198 442 194"/>
+            <!-- rótulos -->
+            <text class="s-label s-mid" x="182" y="124">canal auditivo</text>
+            <text class="s-label s-mid" x="262" y="238">ouvido médio</text>
+            <text class="s-label s-mid" x="390" y="234">ouvido interno</text>
+            <text class="s-label s-mid" x="392" y="334">tuba → nariz</text>
+            <!-- linhas-guia e números -->
+            <path class="s-guia on" data-ed-target="1" d="M 180 237 L 182 183"/>
+            <path class="s-guia" data-ed-target="2" d="M 227 74 L 254 140"/>
+            <path class="s-guia" data-ed-target="3" d="M 296 303 L 326 266"/>
+            <path class="s-guia" data-ed-target="4" d="M 402 97 L 368 112"/>
+            <g class="s-ponto on" data-ed-target="1"><circle class="alvo" cx="180" cy="250" r="24"/><circle class="anel" cx="180" cy="250" r="13"/><text class="num" x="180" y="250">1</text></g>
+            <g class="s-ponto" data-ed-target="2"><circle class="alvo" cx="222" cy="62" r="24"/><circle class="anel" cx="222" cy="62" r="13"/><text class="num" x="222" y="62">2</text></g>
+            <g class="s-ponto" data-ed-target="3"><circle class="alvo" cx="288" cy="313" r="24"/><circle class="anel" cx="288" cy="313" r="13"/><text class="num" x="288" y="313">3</text></g>
+            <g class="s-ponto" data-ed-target="4"><circle class="alvo" cx="414" cy="92" r="24"/><circle class="anel" cx="414" cy="92" r="13"/><text class="num" x="414" y="92">4</text></g>
+          </svg>
+          <figcaption>Corte esquemático do ouvido, fora de escala · toque num número para ler</figcaption>
+        </figure>
+        <ol class="ed-acc">
+          <li class="on">
+            <h3><button type="button" data-ed-trigger="1" aria-expanded="true" aria-controls="lav-1"><span class="n" aria-hidden="true">1</span><span class="t">Cerume (tampão de cera)</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="lav-1"><div>
+              <p>Costuma surgir após uso de cotonete, fones de ouvido frequentes ou de forma espontânea. A audição fica abafada e pode haver zumbido ou sensação de pressão. O exame do ouvido confirma o tampão e mostra se há espaço para removê-lo.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="2" aria-controls="lav-2"><span class="n" aria-hidden="true">2</span><span class="t">Otite (inflamação ou infecção)</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="lav-2"><div>
+              <p>Pode dar ouvido tampado, dor, coceira ou secreção. Ao contrário do cerume, exige tratamento específico e, em alguns casos, a lavagem é contraindicada. Por isso examinar antes é parte essencial do atendimento.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="3" aria-controls="lav-3"><span class="n" aria-hidden="true">3</span><span class="t">Disfunção da tuba auditiva</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="lav-3"><div>
+              <p>Aquela sensação de ouvido cheio ao engolir, bocejar ou viajar de avião, ligada à ventilação do ouvido médio. Não melhora com lavagem de cera, porque não há cera a ser removida.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="4" aria-controls="lav-4"><span class="n" aria-hidden="true">4</span><span class="t">Perda auditiva súbita</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="lav-4"><div>
+              <p>Queda da audição que aparece em horas ou dias, geralmente em um ouvido só, muitas vezes com zumbido. É uma urgência médica e precisa de avaliação imediata — não deve ser tratada como cera nem esperar para “ver se melhora”.</p>
+            </div></div>
+          </li>
+        </ol>
       </div>
       <div class="ed-box">
         <span class="ed-box-kicker">O que o exame mostra</span>
@@ -375,6 +434,7 @@
   </div>
 </footer>
 <script src="../agendar-modal.js" defer></script>
+<script src="../editorial-ui.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "022a4b0995744d0b8488fdb86caf33b0"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

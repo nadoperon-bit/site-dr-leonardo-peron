@@ -141,6 +141,11 @@
         <button type="button" class="ed-btn ed-btn-ghost" data-agendar data-agendar-local="domiciliar">Agendar em casa (Grande Vitória)</button>
       </div>
       <p class="ed-cta-note">Terças-feiras, 13h–17h no consultório · Adultos e crianças · Sinais neurológicos = SAMU 192.</p>
+      <ul class="ed-kpis" aria-label="Duração típica da crise por causa">
+        <li><b>Segundos</b><span>→ VPPB (“cristais soltos”)</span></li>
+        <li><b>Min–&#8288;horas</b><span>→ Doença de Ménière</span></li>
+        <li><b>Dias</b><span>→ Neurite vestibular</span></li>
+      </ul>
     </header>
 
     <div class="ed-body">
@@ -166,31 +171,96 @@
     <section class="ed-sec" aria-labelledby="causas-title">
       <p class="ed-sec-label">Principais causas</p>
       <h2 id="causas-title">O que costuma estar por trás da tontura</h2>
-      <div class="ed-grid ed-grid-2">
-        <div class="ed-item">
-          <h3>VPPB — “cristais soltos”</h3>
-          <p>A causa mais comum de vertigem. Pequenos cristais do ouvido interno se deslocam e provocam <strong>tontura giratória de poucos segundos</strong> ao deitar, virar na cama, olhar para cima ou levantar. Costuma ser desencadeada por mudança de posição e pode vir após quadros virais, trauma leve ou idade.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Neurite vestibular</h3>
-          <p>Inflamação do nervo vestibular, geralmente após uma virose. Provoca <strong>vertigem intensa e contínua por dias</strong>, com náusea, vômitos e instabilidade para andar, sem perda auditiva. Exige diagnóstico diferencial cuidadoso com causas neurológicas.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Enxaqueca vestibular</h3>
-          <p>Episódios recorrentes de tontura ou vertigem em pessoas com história de enxaqueca, muitas vezes com intolerância a movimento, luz ou som. O tratamento segue a lógica da enxaqueca e pode envolver neurologia.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Doença de Ménière</h3>
-          <p>Crises de vertigem prolongada (de 20 minutos a horas) acompanhadas de <strong>zumbido, sensação de ouvido cheio e perda auditiva flutuante</strong>, geralmente em um ouvido. Tem tratamento e acompanhamento específicos.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Causas clínicas e cardiovasculares</h3>
-          <p>Pressão baixa ou alta, alterações do ritmo do coração, anemia, hipoglicemia, efeitos de medicamentos e ansiedade podem causar tontura ou sensação de desmaio. Nem toda tontura é do ouvido — e às vezes o encaminhamento é para outra especialidade.</p>
-        </div>
-        <div class="ed-item">
-          <h3>Zumbido associado</h3>
-          <p>O zumbido pode aparecer junto com tontura (Ménière, neurite) ou isolado, muitas vezes ligado a perda auditiva, exposição a ruído ou alterações do ouvido. Zumbido novo, em um lado só ou com piora da audição merece avaliação.</p>
-        </div>
+      <div class="ed-wide ed-split" data-ed-interactive>
+        <figure class="ed-figure">
+          <svg class="ed-svg" viewBox="0 0 440 432" role="group" aria-label="Gráfico da duração típica de cada crise de tontura, por causa">
+            <path class="s-grid" d="M 20 34 L 20 428"/>
+            <path class="s-grid" d="M 122 34 L 122 428"/>
+            <path class="s-grid" d="M 225 34 L 225 428"/>
+            <path class="s-grid" d="M 328 34 L 328 428"/>
+            <path class="s-grid" d="M 430 34 L 430 428"/>
+            <path class="s-grid" d="M 20 34 L 430 34"/>
+            <text class="s-titulo s-mid" x="71" y="22">Segundos</text>
+            <text class="s-titulo s-mid" x="173" y="22">Min–horas</text>
+            <text class="s-titulo s-mid" x="276" y="22">Dias</text>
+            <text class="s-titulo s-mid" x="379" y="22">Variável</text>
+            <g class="s-ponto on" data-ed-target="1">
+              <rect class="alvo" x="6" y="38" width="430" height="60"/>
+              <rect class="s-bar" x="20" y="76" width="40" height="14" rx="2"/>
+              <circle class="anel" cx="20" cy="58" r="12"/><text class="num" x="20" y="58">1</text>
+              <text class="s-label" x="40" y="63">VPPB · poucos segundos</text>
+            </g>
+            <g class="s-ponto" data-ed-target="2">
+              <rect class="alvo" x="6" y="104" width="430" height="60"/>
+              <rect class="s-bar" x="148" y="142" width="70" height="14" rx="2"/>
+              <circle class="anel" cx="20" cy="124" r="12"/><text class="num" x="20" y="124">2</text>
+              <text class="s-label" x="40" y="129">Ménière · de 20 minutos a horas</text>
+            </g>
+            <g class="s-ponto" data-ed-target="3">
+              <rect class="alvo" x="6" y="170" width="430" height="60"/>
+              <rect class="s-bar" x="130" y="208" width="188" height="14" rx="2"/>
+              <circle class="anel" cx="20" cy="190" r="12"/><text class="num" x="20" y="190">3</text>
+              <text class="s-label" x="40" y="195">Enxaqueca vestibular · varia bastante</text>
+            </g>
+            <g class="s-ponto" data-ed-target="4">
+              <rect class="alvo" x="6" y="236" width="430" height="60"/>
+              <rect class="s-bar" x="232" y="274" width="90" height="14" rx="2"/>
+              <circle class="anel" cx="20" cy="256" r="12"/><text class="num" x="20" y="256">4</text>
+              <text class="s-label" x="40" y="261">Neurite vestibular · dias, contínua</text>
+            </g>
+            <g class="s-ponto" data-ed-target="5">
+              <rect class="alvo" x="6" y="302" width="430" height="60"/>
+              <rect class="s-bar s-var" x="334" y="340" width="90" height="14" rx="2"/>
+              <circle class="anel" cx="20" cy="322" r="12"/><text class="num" x="20" y="322">5</text>
+              <text class="s-label" x="40" y="327">Causas clínicas · conforme a causa</text>
+            </g>
+            <g class="s-ponto" data-ed-target="6">
+              <rect class="alvo" x="6" y="368" width="430" height="60"/>
+              <rect class="s-bar s-var" x="334" y="406" width="90" height="14" rx="2"/>
+              <circle class="anel" cx="20" cy="388" r="12"/><text class="num" x="20" y="388">6</text>
+              <text class="s-label" x="40" y="393">Zumbido · junto da tontura ou isolado</text>
+            </g>
+          </svg>
+          <figcaption>Duração típica de cada crise. Esquema didático: a duração sozinha não fecha o diagnóstico.</figcaption>
+        </figure>
+        <ol class="ed-acc">
+          <li class="on">
+            <h3><button type="button" data-ed-trigger="1" aria-expanded="true" aria-controls="ton-1"><span class="n" aria-hidden="true">1</span><span class="t">VPPB — “cristais soltos”</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="ton-1"><div>
+              <p>A causa mais comum de vertigem. Pequenos cristais do ouvido interno se deslocam e provocam <strong>tontura giratória de poucos segundos</strong> ao deitar, virar na cama, olhar para cima ou levantar. Costuma ser desencadeada por mudança de posição e pode vir após quadros virais, trauma leve ou idade.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="2" aria-controls="ton-2"><span class="n" aria-hidden="true">2</span><span class="t">Doença de Ménière</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="ton-2"><div>
+              <p>Crises de vertigem prolongada (de 20 minutos a horas) acompanhadas de <strong>zumbido, sensação de ouvido cheio e perda auditiva flutuante</strong>, geralmente em um ouvido. Tem tratamento e acompanhamento específicos.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="3" aria-controls="ton-3"><span class="n" aria-hidden="true">3</span><span class="t">Enxaqueca vestibular</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="ton-3"><div>
+              <p>Episódios recorrentes de tontura ou vertigem em pessoas com história de enxaqueca, muitas vezes com intolerância a movimento, luz ou som. O tratamento segue a lógica da enxaqueca e pode envolver neurologia.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="4" aria-controls="ton-4"><span class="n" aria-hidden="true">4</span><span class="t">Neurite vestibular</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="ton-4"><div>
+              <p>Inflamação do nervo vestibular, geralmente após uma virose. Provoca <strong>vertigem intensa e contínua por dias</strong>, com náusea, vômitos e instabilidade para andar, sem perda auditiva. Exige diagnóstico diferencial cuidadoso com causas neurológicas.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="5" aria-controls="ton-5"><span class="n" aria-hidden="true">5</span><span class="t">Causas clínicas e cardiovasculares</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="ton-5"><div>
+              <p>Pressão baixa ou alta, alterações do ritmo do coração, anemia, hipoglicemia, efeitos de medicamentos e ansiedade podem causar tontura ou sensação de desmaio. Nem toda tontura é do ouvido — e às vezes o encaminhamento é para outra especialidade.</p>
+            </div></div>
+          </li>
+          <li>
+            <h3><button type="button" data-ed-trigger="6" aria-controls="ton-6"><span class="n" aria-hidden="true">6</span><span class="t">Zumbido associado</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="corpo" id="ton-6"><div>
+              <p>O zumbido pode aparecer junto com tontura (Ménière, neurite) ou isolado, muitas vezes ligado a perda auditiva, exposição a ruído ou alterações do ouvido. Zumbido novo, em um lado só ou com piora da audição merece avaliação.</p>
+            </div></div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -321,6 +391,7 @@
   </div>
 </footer>
 <script src="../agendar-modal.js" defer></script>
+<script src="../editorial-ui.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "022a4b0995744d0b8488fdb86caf33b0"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

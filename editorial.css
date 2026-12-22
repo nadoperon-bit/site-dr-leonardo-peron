@@ -292,6 +292,17 @@ a:hover{text-decoration-color:var(--terra)}
   margin-top:10px;text-align:center;font:italic .84rem/1.5 var(--serif);color:var(--ink-soft);text-wrap:balance;
 }
 
+/* foto editorial real (respiro visual entre texto e diagramas) */
+.ed-photo{max-width:var(--measure);margin:32px 0 0}
+.ed-photo img{
+  width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;
+  border-radius:var(--radius);border:1px solid var(--line);background:var(--surface-2);
+}
+.ed-photo figcaption{
+  margin-top:9px;padding-left:12px;border-left:2px solid var(--terra);
+  font:italic .88rem/1.5 var(--serif);color:var(--ink-soft);
+}
+
 /* acordeão numerado (todo o texto fica no HTML) */
 .ed-acc{list-style:none;border-top:1px solid var(--line-strong)}
 .ed-acc li{border-bottom:1px solid var(--line);scroll-margin:calc(var(--header-h) + 12px) 0 12px}
@@ -378,6 +389,25 @@ a:hover{text-decoration-color:var(--terra)}
   display:block;margin-top:3px;font-family:var(--sans);font-size:.64rem;font-weight:700;
   letter-spacing:.1em;text-transform:uppercase;color:var(--terra-dark);
 }
+
+/* barra fixa de agendamento no celular (páginas editoriais) */
+.ed-mobile-bar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:95;
+  background:color-mix(in srgb,var(--bg) 95%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line-strong);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+  gap:10px;
+}
+.ed-mobile-bar .ed-btn{flex:1;min-height:44px;padding:10px 12px;font-size:.9rem}
+@media(max-width:859px){
+  .ed-mobile-bar{display:flex}
+  .ed-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+}
+@media print{.ed-mobile-bar{display:none!important}}
+
+/* palavras longas (ex.: Otorrinolaringologista) não podem estourar a tela */
+@media(max-width:430px){.ed-article h1{font-size:clamp(1.55rem,7.4vw,1.95rem);overflow-wrap:break-word}.ed-box .ed-btn-sm{white-space:normal}}
 
 /* telas estreitas: o desenho encolhe, então o texto dentro dele cresce */
 @media(max-width:520px){

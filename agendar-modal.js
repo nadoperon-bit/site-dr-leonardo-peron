@@ -22,6 +22,8 @@
     'CESAN',
     'Vale do Rio Doce',
     'FUSMA (Marinha)',
+    'Meridional',
+    'Best Senior',
     'Outro convênio (consultar reembolso / particular R$ 350)'
   ];
   var COOLMEIA_INSURANCES = ['Banescaixa', 'Meridional', 'Best Senior', 'Bradesco', 'Outro'];
@@ -44,7 +46,7 @@
       allowConvenio: true,
       allowParticular: true,
       insurances: COOLMEIA_INSURANCES,
-      periods: ['Próxima quinta (12h–17h30)', 'Outra quinta (12h–17h30)', 'Qualquer horário disponível'],
+      periods: ['Quinta-feira (a partir de jan)', 'Qualquer horário disponível'],
       periodLabel: 'Melhor dia/turno (quintas, 12h–17h30)'
     },
     domiciliar: {
@@ -372,7 +374,7 @@
     });
   }
 
-  function selectLocation(id) {
+  function selectLocation(id, preferredPayment) {
     var loc = LOCATIONS[id];
     if (!loc) return;
     state.loc = id;
@@ -383,12 +385,12 @@
     } else if (id === 'otovix_lista_espera') {
       state.payment = 'particular';
       state.period = 'Lista de espera';
+    } else if (preferredPayment === 'convenio' && loc.allowConvenio) {
+      state.payment = 'convenio';
+    } else if (preferredPayment === 'particular' && loc.allowParticular) {
+      state.payment = 'particular';
     } else {
-      if (state.payment === 'convenio' && loc.allowConvenio) {
-        // mantém convênio
-      } else {
-        state.payment = 'particular';
-      }
+      state.payment = null;
     }
     clearError();
     render();
@@ -801,9 +803,10 @@
     updateGuardian();
 
     var preset = opts && opts.location && LOCATIONS[opts.location] ? opts.location : null;
+    var preferredPayment = opts && (opts.payment === 'convenio' || opts.payment === 'particular') ? opts.payment : '';
     renderLocations();
     if (preset) {
-      selectLocation(preset);
+      selectLocation(preset, preferredPayment);
     } else {
       render();
     }
@@ -841,10 +844,31 @@
   /* ---------- integração com botões [data-agendar] ---------- */
   document.addEventListener('click', function (e) {
     var trigger = e.target && e.target.closest ? e.target.closest('[data-agendar]') : null;
-    if (!trigger) return;
-    e.preventDefault();
-    var local = trigger.getAttribute('data-agendar-local') || trigger.getAttribute('data-local') || '';
-    open({ location: local });
+    if (trigger) {
+      e.preventDefault();
+      var local = trigger.getAttribute('data-agendar-local') || trigger.getAttribute('data-local') || '';
+      var payment = trigger.getAttribute('data-agendar-payment') || '';
+      open({ location: local, payment: payment });
+      return;
+    }
+    /* Propaga UTMs em memória nos links internos (sem cookies nem localStorage) */
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link || !window.location.search) return;
+    if (link.target === '_blank' || link.hasAttribute('download')) return;
+    var href = link.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+    try {
+      var cur = new URLSearchParams(window.location.search);
+      var utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+      var hasUtm = utmKeys.some(function (k) { return cur.has(k); });
+      if (!hasUtm) return;
+      var dest = new URL(link.href, window.location.href);
+      if (dest.origin !== window.location.origin) return;
+      utmKeys.forEach(function (k) {
+        if (cur.has(k) && !dest.searchParams.has(k)) dest.searchParams.set(k, cur.get(k));
+      });
+      link.href = dest.toString();
+    } catch (err) {}
   });
 
   window.AgendarModal = { open: open, close: close };

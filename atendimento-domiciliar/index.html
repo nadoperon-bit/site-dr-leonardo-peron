@@ -34,8 +34,9 @@
   "areaServed": ["Vitória, ES", "Vila Velha, ES", "Serra, ES", "Cariacica, ES"],
   "provider": {
     "@type": "Physician",
+    "@id": "https://drleonardoperon.com.br/#medico",
     "name": "Dr. Leonardo Peron",
-    "medicalSpecialty": "Otorhinolaryngologic",
+    "medicalSpecialty": "Otolaryngologic",
     "telephone": "+55-27-99267-2492"
   },
   "offers": [
@@ -50,14 +51,18 @@
 {
   "@context": "https://schema.org",
   "@type": "Physician",
+  "@id": "https://drleonardoperon.com.br/#medico",
   "name": "Dr. Leonardo Peron",
-  "medicalSpecialty": "Otorhinolaryngologic",
+  "medicalSpecialty": "Otolaryngologic",
   "description": "Médico otorrinolaringologista formado pela USP (CRM-ES 23999 · RQE 16401). Atendimento para adultos e crianças na Grande Vitória/ES, inclusive em domicílio.",
   "url": "https://drleonardoperon.com.br/atendimento-domiciliar/",
   "image": "https://drleonardoperon.com.br/img/dr-leonardo-hero.jpg",
   "telephone": "+55-27-99267-2492",
   "areaServed": "Grande Vitória, ES",
-  "sameAs": ["https://www.doctoralia.com.br/perfil/leonardo-peron-2"]
+  "sameAs": [
+    "https://www.doctoralia.com.br/perfil/leonardo-peron-2",
+    "https://www.instagram.com/leonardoperon.otorrino/"
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -68,12 +73,12 @@
     {
       "@type": "Question",
       "name": "O atendimento domiciliar é particular ou aceita convênio?",
-      "acceptedAnswer": {"@type": "Answer", "text": "O atendimento domiciliar é particular. A visita custa R$ 700 em dias úteis e R$ 800 em fins de semana, para até 2 pacientes no mesmo endereço. Para 3 ou mais pacientes, os valores são R$ 1.100 em dias úteis e R$ 1.200 em fins de semana. Procedimentos e exames fora do valor da consulta são informados à parte."}
+      "acceptedAnswer": {"@type": "Answer", "text": "O atendimento domiciliar é particular e não aceita convênio. A visita custa R$ 700 em dias úteis e R$ 800 em fins de semana, para até 2 pacientes no mesmo endereço. Para 3 ou mais pacientes, os valores são R$ 1.100 em dias úteis e R$ 1.200 em fins de semana. Procedimentos e exames fora do valor da consulta são informados à parte."}
     },
     {
       "@type": "Question",
       "name": "Quais cidades da Grande Vitória são atendidas em casa?",
-      "acceptedAnswer": {"@type": "Answer", "text": "São atendidas consultas domiciliares em Vitória, Vila Velha, Serra e Cariacica. O endereço exato é combinado no momento do agendamento."}
+      "acceptedAnswer": {"@type": "Answer", "text": "As consultas domiciliares atendem Vitória, Vila Velha, Serra e Cariacica. O endereço exato é combinado no momento do agendamento."}
     },
     {
       "@type": "Question",
@@ -98,7 +103,7 @@
     {
       "@type": "Question",
       "name": "A consulta domiciliar substitui um pronto-socorro?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Não. Em caso de sinais de alarme — como dificuldade para respirar, sangramento que não para, trauma importante ou perda súbita de força ou fala — procure imediatamente um pronto-socorro ou ligue para o SAMU (192)."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Não. Dificuldade para respirar, sangramento que não para, trauma importante ou perda súbita de força ou fala exigem atendimento imediato. Nesses casos, procure um pronto-socorro ou ligue para o SAMU (192)."}
     },
     {
       "@type": "Question",
@@ -132,7 +137,7 @@
     <header>
       <p class="ed-eyebrow">Atendimento em casa · Grande Vitória</p>
       <h1>Consulta de otorrino na sua casa, na Grande Vitória</h1>
-      <p class="ed-deck">Para quem prefere ou precisa ser atendido em casa: crianças pequenas, idosos com dificuldade de locomoção, quem está com o ouvido tampado ou com dor de ouvido. Atendimento <b>particular</b>, em <b>Vitória, Vila Velha, Serra e Cariacica</b>, em dias úteis e fins de semana, com hora marcada.</p>
+      <p class="ed-deck">Consulta de otorrinolaringologia com hora marcada, na casa do paciente. Para crianças pequenas, idosos com dificuldade de locomoção e quem está com o ouvido tampado ou com dor de ouvido. Atendimento <b>particular</b>, em <b>Vitória, Vila Velha, Serra e Cariacica</b>, em dias úteis e fins de semana.</p>
       <div class="ed-byline">
         <span><b>Dr. Leonardo Peron</b></span>
         <span class="ed-byline-sep" aria-hidden="true">·</span>
@@ -155,20 +160,14 @@
     </header>
 
     <div class="ed-body">
-      <div class="ed-box ed-box-alert" role="note" aria-label="Aviso importante sobre urgências">
-        <span class="ed-box-kicker">Antes de agendar</span>
-        <h3>Consulta em casa não é serviço de urgência</h3>
-        <p>A consulta domiciliar é eletiva, com hora marcada, e não substitui um pronto-socorro. Diante de sinais de alarme — dificuldade para respirar, sangramento que não para, rebaixamento de consciência, trauma importante ou alteração súbita da fala ou da força — <strong>procure um pronto-socorro imediatamente ou ligue para o SAMU (192)</strong>.</p>
-      </div>
-
-      <p>Atender em casa resolve uma parte concreta do problema de quem tem ouvido, nariz ou garganta sem condição de enfrentar trânsito, estacionamento e sala de espera: uma criança pequena que chora no carro, um idoso com mobilidade reduzida, alguém com o ouvido tampado que só precisa de uma avaliação cuidadosa e, quando for o caso, da remoção da cera.</p>
-      <p>A ideia é simples: o consultório vai até o paciente. A avaliação é a mesma de uma consulta presencial — história clínica, exame de ouvido, nariz e garganta e explicação clara do que está acontecendo e dos próximos passos — só que feita no ambiente da casa, com a família por perto.</p>
+      <p>Atender em casa resolve um problema prático para quem precisa de um otorrinolaringologista, mas não consegue enfrentar trânsito, estacionamento e sala de espera. É o caso de uma criança pequena que chora no carro, de um idoso com mobilidade reduzida ou de quem está com o ouvido tampado e precisa de avaliação e remoção de cera.</p>
+      <p>O consultório vai até o paciente. A consulta segue o mesmo padrão da avaliação presencial, com história clínica, exame de ouvido, nariz e garganta e orientação sobre os próximos passos, só que no ambiente da própria casa e com a família por perto.</p>
     </div>
 
     <section class="ed-sec" aria-labelledby="quando-title">
       <p class="ed-sec-label">Indicações</p>
       <h2 id="quando-title">Quando a consulta em casa faz sentido</h2>
-      <p class="ed-sec-lead">Casos de rotina em otorrinolaringologia, em que o deslocamento é a maior dificuldade. Se houver sinal de urgência, o caminho é o pronto-socorro.</p>
+      <p class="ed-sec-lead">Casos de rotina em otorrinolaringologia em que sair de casa é o maior obstáculo. O que exige atendimento de urgência está indicado no fim da página.</p>
       <div class="ed-wide ed-split" data-ed-interactive>
         <figure class="ed-figure">
           <svg class="ed-svg" viewBox="0 24 440 368" role="group" aria-label="Esquema da Grande Vitória com os seis motivos de consulta em casa">
@@ -204,7 +203,7 @@
           <li class="on">
             <h3><button type="button" data-ed-trigger="1" aria-expanded="true" aria-controls="dom-1"><span class="n" aria-hidden="true">1</span><span class="t">Ouvido tampado e remoção de cera</span><span class="mais" aria-hidden="true"></span></button></h3>
             <div class="corpo" id="dom-1"><div>
-              <p>Aquela sensação de ouvido cheio, audição abafada ou zumbido causada por cerume acumulado. A remoção é feita com cuidado, quando indicada, já incluída na consulta.</p>
+              <p>Sensação de ouvido cheio, audição abafada ou zumbido causada por cerume acumulado. A remoção é feita com cuidado, quando indicada, e já está incluída na consulta.</p>
             </div></div>
           </li>
           <li>
@@ -216,13 +215,13 @@
           <li>
             <h3><button type="button" data-ed-trigger="3" aria-controls="dom-3"><span class="n" aria-hidden="true">3</span><span class="t">Crianças pequenas</span><span class="mais" aria-hidden="true"></span></button></h3>
             <div class="corpo" id="dom-3"><div>
-              <p>Evita o desgaste do transporte e da sala de espera para avaliar ouvido, nariz e garganta — das otites frequentes à respiração bucal e ao ronco infantil.</p>
+              <p>Evita o desgaste do transporte e da sala de espera. O exame de ouvido, nariz e garganta em casa cobre das otites frequentes à respiração bucal e ao ronco infantil.</p>
             </div></div>
           </li>
           <li>
             <h3><button type="button" data-ed-trigger="4" aria-controls="dom-4"><span class="n" aria-hidden="true">4</span><span class="t">Idosos e mobilidade reduzida</span><span class="mais" aria-hidden="true"></span></button></h3>
             <div class="corpo" id="dom-4"><div>
-              <p>Para quem usa cadeira de rodas, andador ou tem dificuldade de locomoção, a visita domiciliar poupa um deslocamento cansativo sem abrir mão da avaliação médica.</p>
+              <p>Para quem usa cadeira de rodas, andador ou tem dificuldade de locomoção. A visita domiciliar poupa um deslocamento cansativo e mantém a avaliação médica completa.</p>
             </div></div>
           </li>
           <li>
@@ -234,7 +233,7 @@
           <li>
             <h3><button type="button" data-ed-trigger="6" aria-controls="dom-6"><span class="n" aria-hidden="true">6</span><span class="t">Nariz e garganta</span><span class="mais" aria-hidden="true"></span></button></h3>
             <div class="corpo" id="dom-6"><div>
-              <p>Congestão, rinite, sinusite, sangramento nasal de repetição, dor de garganta e rouquidão persistente, avaliados no contexto da casa e dos hábitos do paciente.</p>
+              <p>Congestão, rinite, sinusite, sangramento nasal de repetição, dor de garganta e rouquidão persistente. O médico avalia o quadro no contexto da casa e dos hábitos do paciente.</p>
             </div></div>
           </li>
         </ol>
@@ -244,12 +243,12 @@
     <section class="ed-sec" aria-labelledby="como-title">
       <p class="ed-sec-label">Passo a passo</p>
       <h2 id="como-title">Como funciona a consulta domiciliar</h2>
-      <p class="ed-sec-lead">Três etapas simples, do primeiro contato à consulta na sua casa.</p>
+      <p class="ed-sec-lead">Três etapas, do primeiro contato à consulta em casa.</p>
       <div class="ed-grid ed-grid-3">
         <div class="ed-item">
           <span class="ed-num">1</span>
           <h3>Chame no WhatsApp ou pelo site</h3>
-          <p>Conte o que está sentindo, quantas pessoas serão atendidas e o bairro. Dá para enviar o pedido pelo formulário do site ou chamar direto no WhatsApp (27) 99267-2492.</p>
+          <p>Conte o que está sentindo, quantas pessoas serão atendidas e o bairro. O pedido pode ser enviado pelo formulário do site ou direto no WhatsApp (27) 99267-2492.</p>
         </div>
         <div class="ed-item">
           <span class="ed-num">2</span>
@@ -266,11 +265,11 @@
         <span class="ed-box-kicker">O que o médico leva</span>
         <h3>Instrumental para o exame em domicílio</h3>
         <ul>
-          <li>Material para exame de ouvido, nariz e garganta (otoscópio, espéculos e fontes de luz apropriadas);</li>
+          <li>Material para exame de ouvido, nariz e garganta, como otoscópio, espéculos e fontes de luz apropriadas;</li>
           <li>Insumos para remoção de cerume quando indicada;</li>
           <li>Receituário e recursos para registrar a consulta e orientar o tratamento por escrito.</li>
         </ul>
-        <p style="margin-top:8px">Se, após a avaliação, for necessário um exame complementar ou procedimento específico, o Dr. Leonardo explica o que fazer e orienta o encaminhamento adequado.</p>
+        <p style="margin-top:8px">Se após a avaliação for necessário um exame complementar ou procedimento específico, o Dr. Leonardo explica o que fazer e orienta o encaminhamento adequado.</p>
       </div>
     </section>
 
@@ -296,7 +295,7 @@
     <section class="ed-sec" aria-labelledby="limites-title">
       <p class="ed-sec-label">Limites da consulta em casa</p>
       <h2 id="limites-title">O que não é para consulta em casa</h2>
-      <p class="ed-sec-lead">Alguns quadros exigem atendimento de emergência, com estrutura hospitalar. Nesses casos, não agende uma visita — procure ajuda imediatamente.</p>
+      <p class="ed-sec-lead">Alguns quadros exigem atendimento de emergência, com estrutura hospitalar. Nesses casos, não agende uma visita. Procure ajuda imediatamente.</p>
       <div class="ed-box ed-box-alert">
         <span class="ed-box-kicker">Procure pronto-socorro ou SAMU 192</span>
         <h3>Sinais de alarme em ouvido, nariz, garganta ou vias aéreas</h3>
@@ -319,11 +318,11 @@
       <div class="ed-faq">
         <details>
           <summary>O atendimento domiciliar é particular ou aceita convênio?</summary>
-          <div class="ed-faq-a"><p>O atendimento domiciliar é particular. A visita custa R$ 700 em dias úteis e R$ 800 em fins de semana, para até 2 pacientes no mesmo endereço. Para 3 ou mais pacientes, os valores são R$ 1.100 em dias úteis e R$ 1.200 em fins de semana. Procedimentos e exames fora do valor da consulta são informados à parte.</p></div>
+          <div class="ed-faq-a"><p>O atendimento domiciliar é particular e não aceita convênio. A visita custa R$ 700 em dias úteis e R$ 800 em fins de semana, para até 2 pacientes no mesmo endereço. Para 3 ou mais pacientes, os valores são R$ 1.100 em dias úteis e R$ 1.200 em fins de semana. Procedimentos e exames fora do valor da consulta são informados à parte.</p></div>
         </details>
         <details>
           <summary>Quais cidades da Grande Vitória são atendidas em casa?</summary>
-          <div class="ed-faq-a"><p>São atendidas consultas domiciliares em Vitória, Vila Velha, Serra e Cariacica. O endereço exato é combinado no momento do agendamento.</p></div>
+          <div class="ed-faq-a"><p>As consultas domiciliares atendem Vitória, Vila Velha, Serra e Cariacica. O endereço exato é combinado no momento do agendamento.</p></div>
         </details>
         <details>
           <summary>Quais dias e horários a consulta em casa está disponível?</summary>
@@ -343,7 +342,7 @@
         </details>
         <details>
           <summary>A consulta domiciliar substitui um pronto-socorro?</summary>
-          <div class="ed-faq-a"><p>Não. Em caso de sinais de alarme — como dificuldade para respirar, sangramento que não para, trauma importante ou perda súbita de força ou fala — procure imediatamente um pronto-socorro ou ligue para o SAMU (192).</p></div>
+          <div class="ed-faq-a"><p>Não. Dificuldade para respirar, sangramento que não para, trauma importante ou perda súbita de força ou fala exigem atendimento imediato. Nesses casos, procure um pronto-socorro ou ligue para o SAMU (192).</p></div>
         </details>
         <details>
           <summary>Como agendar a consulta domiciliar?</summary>

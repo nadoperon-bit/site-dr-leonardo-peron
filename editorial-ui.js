@@ -65,4 +65,35 @@
   }
 
   all(document, '[data-ed-interactive]').forEach(init);
+
+  /* Barra fixa mobile (Agendar + WhatsApp com contexto da página) */
+  if (!document.querySelector('.ed-mobile-bar') && document.querySelector('.ed-header')) {
+    var headerCta = document.querySelector('.ed-header [data-agendar]');
+    var mainCta = document.querySelector('.ed-article [data-agendar]');
+    var refCta = mainCta || headerCta;
+    var loc = (refCta && refCta.getAttribute('data-agendar-local')) || 'meridional_vitoria';
+    var pay = (refCta && refCta.getAttribute('data-agendar-payment')) || '';
+    var pageHeading = document.querySelector('.ed-article h1');
+    var pageLabel = pageHeading ? pageHeading.textContent.trim().slice(0, 70) : 'consulta';
+    var waText = 'Olá, vim pela página "' + pageLabel + '" do site e gostaria de agendar com o Dr. Leonardo Peron.';
+    var bar = document.createElement('div');
+    bar.className = 'ed-mobile-bar';
+    bar.setAttribute('aria-label', 'Ações rápidas de agendamento');
+    var agBtn = document.createElement('button');
+    agBtn.type = 'button';
+    agBtn.className = 'ed-btn ed-btn-primary';
+    agBtn.setAttribute('data-agendar', '');
+    if (loc) agBtn.setAttribute('data-agendar-local', loc);
+    if (pay) agBtn.setAttribute('data-agendar-payment', pay);
+    agBtn.textContent = 'Agendar';
+    var waBtn = document.createElement('a');
+    waBtn.className = 'ed-btn ed-btn-ghost';
+    waBtn.href = 'https://wa.me/5527992672492?text=' + encodeURIComponent(waText);
+    waBtn.target = '_blank';
+    waBtn.rel = 'noopener';
+    waBtn.textContent = 'WhatsApp';
+    bar.appendChild(agBtn);
+    bar.appendChild(waBtn);
+    document.body.appendChild(bar);
+  }
 })();

@@ -4,125 +4,106 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#1e4a42">
+<meta name="theme-color" content="#bfd5e8">
 <title>Spray nasal: o spray que vicia o nariz | Dr. Leonardo Peron</title>
 <meta name="description" content="Simulador interativo: veja como o spray descongestionante nasal age, ouça o ar passar e entenda a rinite medicamentosa. Conteúdo educativo do Dr. Leonardo Peron, otorrinolaringologista (CRM-ES 23999 · RQE 16401). Não substitui consulta.">
-<link rel="stylesheet" href="../../fontes/marca.css">
 <style>
+  @font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url(../../fontes/figtree.woff2) format("woff2")}
   :root{
-    --ink:#1f2a27; --ink-soft:#465e56; --bg:#f5f2ec; --surface:#fcfaf6;
-    --surface-2:#e7ede6; --line:#d2dcd4; --teal:#1e4a42; --teal-dark:#153830;
-    --teal-soft:#dfeae3; --navy:#1e4a42; --amber:#c0683f;
-    --radius:18px; --shadow:0 18px 44px -18px rgba(30,74,66,.28); --header-h:60px;
+    --ink:#17263a; --ink-soft:#44546a; --bg:#fff; --surface:#fff;
+    --surface-2:#edf4fa; --line:#c5d1dd; --teal:#17263a; --teal-dark:#17263a;
+    --teal-soft:#edf4fa; --navy:#17263a; --amber:#2d5580; --sol:#f9bd8b;
+    --radius:0px; --header-h:68px;
   }
-  
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:"DM Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
-  a{color:var(--teal-dark)}
-  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
-  .skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#f5f2ec;padding:12px 18px;z-index:200;border-radius:0 0 12px 0;font-weight:600}
+  body{font-family:"Figtree",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+  a{color:var(--ink)}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:12px 18px;z-index:200;font-weight:700}
   .skip:focus{left:0}
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px;width:100%}
-  .site-header{position:sticky;top:0;z-index:100;height:var(--header-h);
-    background:color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line)}
+  .site-header{position:sticky;top:0;z-index:100;height:var(--header-h);background:var(--bg);border-bottom:1px solid var(--line)}
   .header-in{display:flex;align-items:center;gap:16px;height:var(--header-h)}
   .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:var(--ink);margin-right:auto;padding:6px 0;min-height:44px;justify-content:center}
-  .brand b{font-family:"Source Serif 4",Georgia,serif;font-size:1.08rem;font-weight:600}
-  .brand span{font-size:.67rem;color:#934620;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .brand b{font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .brand span{font-size:.82rem;color:var(--ink-soft);font-weight:400}
   nav.main{display:none;gap:4px}
-  nav.main a{color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
-  nav.main a:hover{color:var(--ink);background:var(--surface-2)}
+  nav.main a{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:.92rem;padding:10px 12px;min-height:40px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+  nav.main a:hover,nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
   @media(min-width:860px){nav.main{display:flex}}
   @media(max-width:859px){
     nav.main{display:flex}
     nav.main a:not(.back){display:none}
-    nav.main a.back{white-space:nowrap;padding:10px 8px;font-size:.88rem}
+    nav.main a.back{white-space:nowrap;padding:10px 8px;font-size:.88rem;border-bottom:0}
     .btn.btn-head{display:none}
-    .brand b{font-size:1rem}
+    .brand b{font-size:1.05rem}
   }
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:.98rem;
-    text-decoration:none;cursor:pointer;border-radius:999px;padding:13px 24px;border:1.5px solid transparent;
-    transition:background .2s, border-color .2s;min-height:48px;font-family:inherit}
-  .btn-head{padding:10px 20px;min-height:42px;font-size:.92rem;background:var(--teal);color:#f5f2ec;white-space:nowrap}
-  .btn-head:hover{background:var(--teal-dark)}
-  .btn-teal{background:var(--teal);color:#f5f2ec}
-  .btn-teal:hover{background:var(--teal-dark)}
-  
+    text-decoration:none;cursor:pointer;border-radius:8px;padding:13px 24px;border:1.5px solid transparent;
+    transition:background .2s;min-height:48px;font-family:inherit}
+  .btn-head{padding:10px 20px;min-height:42px;font-size:.92rem;background:var(--ink);color:#fff;white-space:nowrap}
+  .btn-head:hover{background:#2d5580}
+  .btn-teal{background:var(--ink);color:#fff}
+  .btn-teal:hover{background:#2d5580}
   @media(max-width:480px){.brand span{display:none}.btn-head{padding:10px 16px}}
+  footer{background:var(--ink);color:#dce9f4;padding:34px 0}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;justify-content:space-between}
+  footer strong{color:#fff;font-size:1.08rem;font-weight:700;letter-spacing:-.01em;display:block;margin-bottom:4px}
+  footer p{font-size:.9rem;line-height:1.6}
+  footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+  footer a{color:#fff;text-decoration:none;font-weight:500;padding:6px 0;display:inline-block;min-height:32px}
+  footer a:hover{color:#fff;text-decoration:underline}
+  .foot-legal{border-top:1px solid rgba(255,255,255,.2);margin-top:24px;padding-top:18px;font-size:.84rem;color:#dce9f4}
+
   main.page{flex:1;padding-top:22px;padding-bottom:44px}
-  .crumb{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px}
+  .crumb{font-size:.92rem;color:var(--ink-soft);margin-bottom:14px}
   .crumb a{text-decoration:none;font-weight:600}
   .crumb a:hover{text-decoration:underline}
   .crumb span[aria-hidden]{margin:0 4px}
   .after{max-width:1040px;margin:20px auto 0;display:grid;gap:14px}
-  .notice{background:var(--teal-soft);border:1px solid var(--line);color:var(--ink);border-radius:var(--radius);padding:14px 18px;font-weight:600;font-size:.95rem}
+  .notice{background:var(--surface-2);color:var(--ink);padding:14px 18px;font-weight:600;font-size:.95rem}
   .ident{color:var(--ink-soft);font-size:.92rem;font-weight:600}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .cta-row .hint{color:var(--ink-soft);font-size:.92rem}
-  footer{background:var(--navy);color:#d0ded7;padding:34px 0}
-  .foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;justify-content:space-between}
-  footer strong{color:#f5f2ec;font-family:"Source Serif 4",Georgia,serif;font-size:1.08rem;font-weight:600;display:block;margin-bottom:4px}
-  footer p{font-size:.9rem;line-height:1.6}
-  footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
-  footer a{color:#f5f2ec;text-decoration:none;font-weight:600;padding:6px 0;display:inline-block;min-height:32px}
-  footer a:hover{color:#c6e2d7}
-  .foot-legal{border-top:1px solid rgba(255,255,255,.14);margin-top:24px;padding-top:18px;font-size:.84rem;color:#b3c9c1}
 
   /* Simulador (escopo isolado em #sim) */
-  #sim{color-scheme:light;--s-bg:#e6ede6;--s-ink:#1e4a42;--s-soft:#465e56;--s-card:#fcfaf6;--s-acc:#1e4a42;--s-line:#ccdad2;--s-air:#a9dcf7;
-    position:relative;max-width:1040px;margin:0 auto;border-radius:28px;overflow:hidden;
+  #sim{color-scheme:light;--s-bg:#edf4fa;--s-ink:#17263a;--s-soft:#44546a;--s-card:#fff;--s-acc:#17263a;--s-line:#c5d1dd;--s-air:#a9dcf7;
+    position:relative;max-width:1040px;margin:0 auto;overflow:hidden;
     background:var(--s-bg);color:var(--s-ink);
-    font:600 16px/1.5 "DM Sans","Trebuchet MS",system-ui,sans-serif;
-    box-shadow:var(--shadow);border:1px solid var(--line)}
+    font:600 16px/1.5 "Figtree",Arial,sans-serif;
+    border:0}
   #sim *{min-width:0}
   #sim button,#sim input{font:inherit;color:inherit}
   #sim button{cursor:pointer}
-  #sim button:focus-visible,#sim input:focus-visible{outline:3px solid var(--s-acc);outline-offset:3px}
+  #sim button:focus-visible,#sim input:focus-visible{outline:3px solid #2d5580;outline-offset:3px}
   #sim header{padding:20px max(4vw,16px) 4px}
-  #sim h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(26px,3.6vw,40px);font-weight:600;line-height:1.1;margin:0;letter-spacing:0;color:var(--s-ink)}
+  #sim h1{font-size:clamp(26px,3.6vw,40px);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.03em;color:var(--s-ink)}
   #sim header p{margin:6px 0 0;color:var(--s-soft)}
   #sim main{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;padding:10px max(2vw,12px)}
-  #sim #viz,#sim #graf{position:relative;border-radius:32px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fff6ee,#f8dccd)}
+  #sim #viz,#sim #graf{position:relative;overflow:hidden;background:#fce6cf}
   #sim #viz{min-height:340px}
   #sim #nose{position:absolute;inset:0;width:100%;height:100%}
-  #sim #state,#sim #day{position:absolute;top:16px;font-weight:900;font-size:clamp(18px,2.4vw,26px);padding:5px 16px;border-radius:999px;background:var(--s-card);border:2px solid var(--s-line)}
+  #sim #state,#sim #day{position:absolute;top:16px;font-weight:700;font-size:clamp(18px,2.4vw,26px);padding:5px 16px;border-radius:8px;background:var(--s-card);border:2px solid var(--s-line)}
   #sim #state{left:16px}
-  #sim #day{right:16px;background:var(--s-ink);border-color:var(--s-ink);color:#f5f2ec}
-  #sim #graf{min-height:200px;background:#fcfaf6}
+  #sim #day{right:16px;background:var(--s-ink);border-color:var(--s-ink);color:#fff}
+  #sim #graf{min-height:200px;background:#fff}
   #sim #cv{position:absolute;inset:0;width:100%;height:100%}
   #sim #ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:4px max(4vw,16px) 12px}
-  #sim #ctl button{border:0;background:var(--s-card);border-radius:999px;padding:12px 20px;min-height:48px;font-weight:800;box-shadow:0 2px 0 var(--s-line)}
-  #sim #ctl #spray{background:var(--s-acc);color:#f5f2ec;font-weight:900;font-size:19px;box-shadow:0 3px 0 #12352d}
-  #sim #ctl #auto[aria-pressed=true]{background:var(--s-ink);color:#f5f2ec}
-  #sim #sl{flex:1 1 280px;display:flex;align-items:center;gap:10px;font-weight:800}
+  #sim #ctl button{border:1.5px solid var(--s-ink);background:var(--s-card);border-radius:8px;padding:12px 20px;min-height:48px;font-weight:700}
+  #sim #ctl #spray{background:var(--s-acc);color:#fff;font-weight:700;font-size:19px}
+  #sim #ctl #auto[aria-pressed=true]{background:var(--s-ink);color:#fff}
+  #sim #sl{flex:1 1 280px;display:flex;align-items:center;gap:10px;font-weight:700}
   #sim #sl input{flex:1;height:44px;accent-color:var(--s-acc)}
-  #sim small{color:var(--s-soft);display:block;padding:0 max(4vw,16px) 18px;font-size:13.5px}
+  #sim small{color:var(--s-soft);display:block;padding:0 max(4vw,16px) 18px;font-size:14px}
   @media(max-width:720px){
     #sim main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(320px,1.5fr) 200px}
   }
   @media(max-width:560px){
-    #sim{border-radius:22px}
     main.page{padding-left:12px;padding-right:12px}
     .site-header .wrap{padding:0 14px}
   }
   @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
-  .brand b,h1,.sec-head h2,.panel h3,.final h2,.card h2{color:var(--teal)}
-  
-
-  /* --- Editorial --- */
-  :root{--radius:4px;--shadow:none}
-  .btn{border-radius:4px;font-weight:600}
-  nav.main a{border-radius:0;border-bottom:2px solid transparent}
-  nav.main a:hover{background:none;border-bottom-color:var(--amber)}
-  header.scrolled{box-shadow:none}
-  .card,.panel{border-radius:4px;box-shadow:none}
-  nav.main a[aria-current="page"]{background:none;color:var(--ink);border-bottom-color:var(--amber)}
-  .eyebrow{background:none;padding:0;border-radius:0;color:var(--ink-soft);font-weight:500;letter-spacing:0;gap:12px}
-  .eyebrow .dot{width:28px;height:2px;border-radius:0;background:var(--amber)}
-  .tag{background:none;padding:0;border-radius:0;color:#934620;font-weight:600;letter-spacing:.08em}
 </style>
 <link rel="canonical" href="https://drleonardoperon.com.br/materiais/spray-nasal/">
 <meta property="og:type" content="website">
@@ -168,11 +149,11 @@
   <g id="air" stroke-linecap="round" fill="none"></g>
   <g id="turb" fill="none" stroke-linecap="round">
   <path d="M292,128 C330,116 366,118 398,130"/><path d="M226,184 C280,166 350,168 404,186"/><path d="M196,240 C260,226 340,228 398,242"/></g>
-  <g id="shine" fill="none" stroke="#f5f2ec" stroke-linecap="round" opacity=".35"><path d="M296,121 C330,112 356,112 380,118"/><path d="M232,173 C280,158 340,159 380,168"/><path d="M204,228 C260,215 330,216 376,224"/></g>
+  <g id="shine" fill="none" stroke="#fff" stroke-linecap="round" opacity=".35"><path d="M296,121 C330,112 356,112 380,118"/><path d="M232,173 C280,158 340,159 380,168"/><path d="M204,228 C260,215 330,216 376,224"/></g>
   </g>
   <g id="airOut" stroke-linecap="round" fill="none"></g>
-  <g id="mist" fill="#f5f2ec" stroke="#8cc8ea" stroke-width="1"></g>
-  <g id="bottle"><rect x="78" y="296" width="16" height="36" rx="7" fill="#f5f2ec" stroke="#c9b3d6" stroke-width="3"/><rect x="62" y="328" width="48" height="16" rx="6" fill="#f5f2ec" stroke="#c9b3d6" stroke-width="3"/><rect x="66" y="344" width="40" height="84" rx="10" fill="#b6a0dc" stroke="#9a81c8" stroke-width="3"/><path d="M86,368 c-9,13 -11,17 -11,22 a11,11 0 0 0 22,0 c0,-5 -2,-9 -11,-22z" fill="#f5f2ec"/></g>
+  <g id="mist" fill="#fff" stroke="#8cc8ea" stroke-width="1"></g>
+  <g id="bottle"><rect x="78" y="296" width="16" height="36" rx="7" fill="#fff" stroke="#c9b3d6" stroke-width="3"/><rect x="62" y="328" width="48" height="16" rx="6" fill="#fff" stroke="#c9b3d6" stroke-width="3"/><rect x="66" y="344" width="40" height="84" rx="10" fill="#b6a0dc" stroke="#9a81c8" stroke-width="3"/><path d="M86,368 c-9,13 -11,17 -11,22 a11,11 0 0 0 22,0 c0,-5 -2,-9 -11,-22z" fill="#fff"/></g>
   </svg>
   <span id="state">Nariz entupido</span><span id="day">Dia 1</span>
   </div>
@@ -258,14 +239,14 @@ const cv=$("cv"),g=cv.getContext("2d");let W=0,H=0,D=1;
 const ro=new ResizeObserver(()=>{D=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D});ro.observe(cv);
 function chart(){
   g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);const T=44,B=H-40,y=o=>mix(B,T,o),x=t=>W-26-(clock-t)/WIN*(W-40);
-  g.font='700 14px "DM Sans",sans-serif';g.fillStyle="#465e56";g.textAlign="left";g.fillText("aberto",16,28);g.fillText("entupido",16,H-12);
-  g.strokeStyle="rgba(59,42,63,.16)";g.lineWidth=2;g.setLineDash([3,7]);for(const o of[0,1]){g.beginPath();g.moveTo(14,y(o));g.lineTo(W-14,y(o));g.stroke()}g.setLineDash([]);
+  g.font='700 14px "Figtree",Arial,sans-serif';g.fillStyle="#44546a";g.textAlign="left";g.fillText("aberto",16,28);g.fillText("entupido",16,H-12);
+  g.strokeStyle="rgba(23,38,58,.16)";g.lineWidth=2;g.setLineDash([3,7]);for(const o of[0,1]){g.beginPath();g.moveTo(14,y(o));g.lineTo(W-14,y(o));g.stroke()}g.setLineDash([]);
   if(hist.length<2)return;
   g.beginPath();hist.forEach(([t,o],i)=>g[i?"lineTo":"moveTo"](x(t),y(o)));g.lineJoin="round";g.lineWidth=6;g.strokeStyle="#4fa9d8";g.stroke();
   g.lineTo(x(clock),B);g.lineTo(x(hist[0][0]),B);g.fillStyle="rgba(127,196,235,.32)";g.fill();
-  g.fillStyle="#d94a68";for(const m of marks){const a=x(m);if(a<14)continue;g.beginPath();g.moveTo(a,T-6);g.lineTo(a-8,T-20);g.lineTo(a+8,T-20);g.fill()}
+  g.fillStyle="#c4304f";for(const m of marks){const a=x(m);if(a<14)continue;g.beginPath();g.moveTo(a,T-6);g.lineTo(a-8,T-20);g.lineTo(a+8,T-20);g.fill()}
   if(W>250){g.textAlign="right";g.fillText("▼ spray",W-16,H-12)}
-  g.beginPath();g.arc(x(clock),y(op),9,0,7);g.fillStyle=op>.5?"#4fa9d8":"#d94a68";g.fill();g.lineWidth=3;g.strokeStyle="#f5f2ec";g.stroke();
+  g.beginPath();g.arc(x(clock),y(op),9,0,7);g.fillStyle=op>.5?"#4fa9d8":"#c4304f";g.fill();g.lineWidth=3;g.strokeStyle="#fff";g.stroke();
 }
 let phase=0;
 function frame(now){
@@ -284,7 +265,7 @@ function frame(now){
   const q=clock-shot,up=cl(q/.08)*(1-cl((q-.6)/.25));$("bottle").setAttribute("transform",`translate(6,${mix(170,q<.25?-6:0,up).toFixed(1)})`);
   mist.forEach(m=>{const k=cl((q-.04)/(.5*m.s+.2));const on=q>.04&&k<1;m.c.setAttribute("opacity",on?(1-k).toFixed(2):0);if(on){m.c.setAttribute("cx",(98+k*190*m.s).toFixed(1));m.c.setAttribute("cy",(272-k*100*m.s+m.a*110*k).toFixed(1));m.c.setAttribute("r",(2.5+4*k).toFixed(1))}});
   const s=$("state"),txt=op>.62?"Nariz aberto":op>.36?"Entupindo…":"Nariz entupido";if(s.textContent!==txt)s.textContent=txt;
-  s.style.background=op>.62?"#a9dcf7":op>.36?"#f6c66b":"#d94a68";s.style.borderColor="transparent";s.style.color=op>.36?"#1e4a42":"#f5f2ec";
+  s.style.background=op>.62?"#a9dcf7":op>.36?"#f6c66b":"#c4304f";s.style.borderColor="transparent";s.style.color=op>.36?"#17263a":"#fff";
   if(A){const t=ctx.currentTime,m=Math.abs(b);A.br.gain.setTargetAtTime(m*(q<.45?.1:1),t,.03);A.gw.gain.setTargetAtTime(mix(.03,.85,op*op),t,.05);A.gn.gain.setTargetAtTime(mix(.5,0,cl(op*1.5)),t,.05);
     A.wide.frequency.setTargetAtTime(b>0?1100:700,t,.05);A.nar.frequency.setTargetAtTime((b>0?2100:1500)+250*m,t,.05);A.out.gain.setTargetAtTime(muted?0:.8,t,.03)}
   chart();requestAnimationFrame(frame)}

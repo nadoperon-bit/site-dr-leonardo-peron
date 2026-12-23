@@ -343,7 +343,7 @@
 
         ctx2d.fillStyle = state.mode === 'fluid'
           ? (i > bars * 0.45 ? 'rgba(192,104,63,0.42)' : 'rgba(192,104,63,0.82)')
-          : (i > bars * 0.55 ? 'rgba(30,74,66,0.78)' : 'rgba(127,163,154,0.88)');
+          : (i > bars * 0.55 ? 'rgba(23,38,58,0.82)' : 'rgba(45,85,128,0.62)');
         ctx2d.beginPath();
         if (ctx2d.roundRect) {
           ctx2d.roundRect(x, y, barW, barH, 3);

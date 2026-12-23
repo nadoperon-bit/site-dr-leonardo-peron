@@ -8,7 +8,7 @@
 <title>Dr. Leonardo Peron — Médico Otorrinolaringologista na Grande Vitória/ES</title>
 <meta name="description" content="Dr. Leonardo Peron, médico otorrinolaringologista formado pela USP (CRM-ES 23999 · RQE 16401). Adultos e crianças no Meridional Vitória (terças), na Coolmeia, em Serra (quintas), e atendimento domiciliar na Grande Vitória. Agende pelo WhatsApp.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#1e4a42">
+<meta name="theme-color" content="#bfd5e8">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Dr. Leonardo Peron — Médico Otorrinolaringologista na Grande Vitória/ES">
@@ -53,462 +53,84 @@
   }
 }
 </script>
-<link rel="stylesheet" href="fontes/marca.css">
 <link rel="stylesheet" href="agendar-modal.css">
-<style>
-  :root{
-    --ink:#1f2a27; --ink-soft:#465e56; --bg:#f5f2ec; --surface:#fcfaf6;
-    --surface-2:#e7ede6; --line:#d2dcd4; --teal:#1e4a42; --teal-dark:#153830;
-    --teal-soft:#dfeae3; --navy:#1e4a42; --amber:#c0683f;
-    --wa:#1e4a42; --wa-dark:#12352d; --radius:18px;
-    --shadow:0 18px 44px -18px rgba(30,74,66,.28); --header-h:60px;
-  }
-  
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px)}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{animation:none!important;transition:none!important}
-  }
-  body{font-family:"DM Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-  img{max-width:100%;display:block}
-  a{color:var(--teal-dark)}
-  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
-  .skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#f5f2ec;padding:12px 18px;z-index:200;border-radius:0 0 12px 0;font-weight:600}
-  .skip:focus{left:0}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  header{position:sticky;top:0;z-index:100;height:var(--header-h);
-    background:color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid transparent;transition:border-color .25s, box-shadow .25s}
-  header.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px -16px rgba(30,74,66,.35)}
-  .header-in{display:flex;align-items:center;gap:16px;height:var(--header-h)}
-  .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;color:var(--ink);margin-right:auto;padding:6px 0;min-height:44px;justify-content:center}
-  .brand b{font-family:"Source Serif 4",serif;font-size:1.08rem;font-weight:600}
-  .brand span{font-size:.67rem;color:#934620;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-  nav.main{display:none;gap:4px}
-  nav.main a{color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
-  nav.main a:hover{color:var(--ink);background:var(--surface-2)}
-  @media(min-width:860px){nav.main{display:flex}}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:.98rem;
-    text-decoration:none;cursor:pointer;border-radius:999px;padding:13px 24px;border:1.5px solid transparent;
-    transition:background .2s, transform .15s, border-color .2s;min-height:48px;font-family:inherit}
-  .btn:active{transform:scale(.98)}
-  .btn svg{width:19px;height:19px;flex:none}
-  .btn-wa{background:var(--wa);color:#f5f2ec}
-  .btn-wa:hover{background:var(--wa-dark)}
-  .btn-call{background:var(--surface);color:var(--ink);border-color:var(--line)}
-  .btn-call:hover{border-color:var(--teal);color:var(--teal-dark)}
-  .btn-head{padding:10px 20px;min-height:42px;font-size:.92rem;background:var(--teal);color:#f5f2ec;white-space:nowrap}
-  .btn-head:hover{background:var(--teal-dark)}
-  
-  @media(max-width:480px){.brand span{display:none}.btn-head{padding:10px 16px}}
-  .hero{position:relative;overflow:hidden;background:
-    radial-gradient(720px 460px at 88% -10%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 65%),
-    radial-gradient(560px 420px at -10% 110%, color-mix(in srgb, var(--amber) 12%, transparent), transparent 65%),
-    var(--bg)}
-  .hero-in{display:grid;gap:34px;padding-top:40px;padding-bottom:52px;align-items:center}
-  @media(min-width:900px){.hero-in{grid-template-columns:1.08fr .92fr;padding-top:64px;padding-bottom:76px;gap:56px}}
-  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:var(--teal-dark);
-    font-size:.82rem;font-weight:700;letter-spacing:.03em;padding:7px 14px;border-radius:999px;margin-bottom:20px}
-  .hero-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
-  h1{font-family:"Source Serif 4",serif;font-weight:600;font-size:clamp(2.35rem,6.2vw,3.7rem);line-height:1.08;letter-spacing:-.01em}
-  .hero h1{font-size:clamp(2rem,5.4vw,3.15rem);letter-spacing:-.035em;text-wrap:balance}
-  .cred{margin-top:18px;font-size:.95rem;color:var(--ink-soft);font-weight:600}
-  .cred b{color:var(--ink)}
-  .hero-lead{margin-top:16px;font-size:1.08rem;color:var(--ink-soft);max-width:34rem}
-  .hero-lead b{color:var(--ink)}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .hero-ctas .btn{flex:1 1 auto}
-  @media(min-width:560px){.hero-ctas .btn{flex:0 1 auto}}
-  .hero-note{margin-top:14px;font-size:.88rem;color:var(--ink-soft)}
-  .hero-photo{position:relative;max-width:460px;width:100%;margin:0 auto;aspect-ratio:4/5}
-  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;border-radius:26px;box-shadow:var(--shadow)}
-  .hero-card{position:absolute;left:14px;right:14px;bottom:14px;
-    background:color-mix(in srgb, var(--surface) 94%, transparent);
-    backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;
-    padding:14px 18px;display:flex;gap:14px;align-items:center}
-  .hero-card svg{width:26px;height:26px;color:var(--teal);flex:none}
-  .hero-card b{display:block;font-size:.98rem;line-height:1.3}
-  .hero-card span{font-size:.86rem;color:var(--ink-soft);line-height:1.35;display:block}
-  .strip{background:var(--navy);color:#f5f2ec}
-  .strip-in{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px;padding-top:22px;padding-bottom:22px}
-  @media(min-width:820px){.strip-in{grid-template-columns:repeat(4,1fr)}}
-  .strip-item{display:flex;gap:11px;align-items:flex-start;padding:8px 0}
-  .strip-item svg{width:22px;height:22px;color:#c6e2d7;flex:none;margin-top:2px}
-  .strip-item b{display:block;color:#f5f2ec;font-size:.95rem;line-height:1.3}
-  .strip-item span{font-size:.83rem;color:#d0ded7;line-height:1.35;display:block}
-  section{padding:60px 0}
-  @media(min-width:900px){section{padding:80px 0}}
-  .sec-head{max-width:40rem;margin-bottom:36px}
-  .sec-head h2{font-family:"Source Serif 4",serif;font-weight:600;font-size:clamp(1.7rem,4.4vw,2.3rem);line-height:1.15}
-  .sec-head p{margin-top:12px;color:var(--ink-soft);font-size:1.02rem}
-  .reveal{opacity:1}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
-  .sobre{display:grid;gap:34px;align-items:center}
-  @media(min-width:900px){.sobre{grid-template-columns:.85fr 1.15fr;gap:60px}}
-  .sobre-photo{max-width:400px;width:100%;margin:0 auto;aspect-ratio:4/5}
-  .sobre-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:26px;box-shadow:var(--shadow)}
-  .sobre-txt p{color:var(--ink-soft);font-size:1.05rem;margin-bottom:16px;max-width:36rem}
-  .sobre-txt p b{color:var(--ink)}
-  .facts{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
-  .facts li{display:flex;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line);align-items:baseline}
-  .facts .k{font-size:.8rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-dark);flex:0 0 128px}
-  .facts .v{font-weight:600}
-  @media(max-width:480px){.facts .k{flex-basis:104px}}
-  .trata{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .grid-trata{display:grid;gap:14px;grid-template-columns:1fr}
-  @media(min-width:640px){.grid-trata{grid-template-columns:repeat(2,1fr)}}
-  @media(min-width:980px){.grid-trata{grid-template-columns:repeat(3,1fr)}}
-  .card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .card .ico{width:46px;height:46px;border-radius:14px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-  .card .ico svg{width:24px;height:24px;color:var(--teal-dark)}
-  .card h3{font-size:1.08rem;font-weight:700;margin-bottom:7px}
-  .card p{color:var(--ink-soft);font-size:.95rem}
-  .card.wide{background:var(--navy);border-color:var(--navy);color:#f5f2ec}
-  .card.wide h3{color:#f5f2ec}
-  .card.wide p{color:#d0ded7}
-  .card.wide .ico{background:rgba(127,163,154,.16)}
-  .card.wide .ico svg{color:#c6e2d7}
-  @media(min-width:980px){.card.wide{grid-column:span 2}}
-  .local-grid{display:grid;gap:20px}
-  @media(min-width:900px){.local-grid{grid-template-columns:1.1fr .9fr;gap:28px}}
-  .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 10px 30px -22px rgba(30,74,66,.35)}
-  .panel h3{font-family:"Source Serif 4",serif;font-size:1.35rem;font-weight:600;margin-bottom:6px}
-  .panel .sub{color:var(--ink-soft);font-size:.95rem;margin-bottom:20px}
-  .info-row{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line);align-items:flex-start}
-  .info-row svg{width:22px;height:22px;color:var(--teal);flex:none;margin-top:2px}
-  .info-row b{display:block;line-height:1.35}
-  .info-row span{color:var(--ink-soft);font-size:.93rem;line-height:1.45;display:block}
-  .panel .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .btn-ghost{background:var(--surface-2);color:var(--ink);border-color:transparent;padding:11px 20px;min-height:46px;font-size:.93rem}
-  .btn-ghost:hover{background:var(--teal-soft);color:var(--teal-dark)}
-  .price{display:flex;align-items:baseline;gap:10px;margin:4px 0 2px}
-  .price .val{font-family:"Source Serif 4",serif;font-size:2.5rem;font-weight:600;line-height:1}
-  .price .per{color:var(--ink-soft);font-weight:600;font-size:.92rem}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .chip{background:var(--teal-soft);color:var(--teal-dark);font-weight:600;font-size:.87rem;padding:7px 13px;border-radius:999px}
-  .ressalva{margin-top:18px;font-size:.88rem;color:var(--ink-soft);background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:13px 16px}
-  .agendar{background:var(--navy);color:#f5f2ec}
-  .agendar .sec-head h2{color:#f5f2ec}
-  .agendar .sec-head p{color:#d0ded7}
-  .steps{display:grid;gap:16px}
-  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
-  .step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:var(--radius);padding:26px}
-  .step .num{font-family:"Source Serif 4",serif;font-size:2rem;font-weight:600;color:#c6e2d7;line-height:1;margin-bottom:14px}
-  .step h3{color:#f5f2ec;font-size:1.06rem;margin-bottom:8px}
-  .step p{color:#d0ded7;font-size:.95rem}
-  .step a{color:#f5f2ec;font-weight:700;padding:4px 0}
-  .agendar-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-  .agendar .btn-call{background:transparent;color:#f5f2ec;border-color:rgba(255,255,255,.35)}
-  .agendar .btn-call:hover{border-color:#c6e2d7;color:#c6e2d7}
-  .faq-list{max-width:780px}
-  details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
-  summary{cursor:pointer;font-weight:700;font-size:1.02rem;padding:19px 52px 19px 22px;position:relative;list-style:none;min-height:56px;display:flex;align-items:center}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:400;color:var(--teal);transition:transform .25s}
-  details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-  details .a{padding:0 22px 20px;color:var(--ink-soft)}
-  details .a b{color:var(--ink)}
-  .final{text-align:center;padding:20px 0 76px}
-  .final h2{font-family:"Source Serif 4",serif;font-weight:600;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.18;max-width:34rem;margin:0 auto}
-  .final p{color:var(--ink-soft);margin:16px auto 30px;max-width:32rem;font-size:1.04rem}
-  .final .hero-ctas{justify-content:center;margin-top:0}
-  footer{background:var(--navy);color:#d0ded7;padding:44px 0}
-  .foot-in{display:grid;gap:26px}
-  @media(min-width:820px){.foot-in{grid-template-columns:1.3fr 1fr 1fr}}
-  footer h4{color:#f5f2ec;font-family:"Source Serif 4",serif;font-size:1.15rem;font-weight:600;margin-bottom:8px}
-  footer p,footer li{font-size:.92rem;line-height:1.6}
-  footer ul{list-style:none}
-  footer a{color:#f5f2ec;text-decoration:none;font-weight:600;display:inline-block;padding:6px 0;min-height:32px}
-  footer a:hover{color:#c6e2d7}
-  .foot-legal{border-top:1px solid rgba(255,255,255,.14);margin-top:34px;padding-top:22px;font-size:.84rem;color:#b3c9c1}
-  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;gap:10px;
-    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    background:color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s ease}
-  .sticky-cta.show{transform:none}
-  .sticky-cta .btn{flex:1;padding:13px 10px}
-  @media(max-width:759px){
-    .sticky-cta{display:flex}
-    body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
-  }
-  .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:120;
-    background:var(--ink);color:var(--bg);font-weight:600;font-size:.92rem;
-    padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
-    box-shadow:var(--shadow);max-width:calc(100vw - 40px);text-align:center}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-  .brand b,h1,.sec-head h2,.panel h3,.final h2,.card h2{color:var(--teal)}
-  .hero-tag .dot{background:var(--amber)}
-  .agendar .btn-wa{background:#f5f2ec;color:#1e4a42}
-  .agendar .btn-wa:hover{background:#dfeae3}
-  
-  .material-feature{padding-bottom:0}
-  .material-panel{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;overflow:hidden;border-radius:26px;background:#1e4a42;color:#f5f2ec}
-  .material-panel>div{padding:clamp(26px,4vw,56px) 0 clamp(26px,4vw,56px) clamp(26px,4vw,56px)}
-  .material-panel>div>span{color:#e59a74;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
-  .material-panel h2{font:600 clamp(1.9rem,4vw,2.65rem)/1.1 "Source Serif 4",Georgia,serif;margin:16px 0}
-  .material-panel p{max-width:42ch;margin-bottom:24px}
-  .material-panel .btn{background:#f5f2ec;color:#1e4a42}
-  .material-panel .btn:hover{background:#dfeae3}
-  .material-panel svg{width:100%;align-self:end}
-  @media(max-width:680px){
-    .material-panel{grid-template-columns:1fr}
-    .material-panel>div{padding:28px 24px 0}
-    .material-panel svg{width:68%;justify-self:end}
-  }
-
-  /* --- Editorial: menos cara de template --- */
-  :root{--radius:4px;--shadow:none}
-  .hero{background:var(--bg)}
-  .hero-tag{background:none;padding:0;border-radius:0;color:var(--ink-soft);font-weight:500;letter-spacing:0;font-size:.9rem;margin-bottom:22px;gap:12px}
-  .hero-tag::before{content:"";width:28px;height:2px;background:var(--amber)}
-  .hero h1{letter-spacing:-.02em;font-weight:600}
-  .cred{font-weight:500}
-  .btn{border-radius:4px;font-weight:600}
-  .btn:active{transform:none}
-  nav.main a{border-radius:0;padding:10px 10px;border-bottom:2px solid transparent}
-  nav.main a:hover{background:none;border-bottom-color:var(--amber)}
-  header.scrolled{box-shadow:none}
-  .hero-photo{aspect-ratio:auto}
-  .hero-photo img{aspect-ratio:4/5;height:auto;border-radius:2px;box-shadow:none}
-  .hero-card{position:static;display:block;background:none;backdrop-filter:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 0;margin-top:14px}
-  .hero-card svg{display:none}
-  .hero-card b{font-size:.92rem;font-weight:600}
-  .strip-in{gap:0;padding-top:26px;padding-bottom:26px}
-  .strip-item{padding:4px 20px 4px 0}
-  @media(min-width:820px){.strip-item+.strip-item{border-left:1px solid rgba(245,242,236,.22);padding-left:20px}}
-  .strip-item svg{display:none}
-  .strip-item b{font-family:"Source Serif 4",serif;font-weight:600;font-size:1.02rem}
-  .trata{background:var(--bg);border:0}
-  .grid-trata{gap:0 48px}
-  @media(min-width:980px){.grid-trata{grid-template-columns:repeat(2,1fr)}}
-  .card,.card.wide{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 26px;color:inherit}
-  @media(min-width:980px){.card.wide{grid-column:auto}}
-  .card .ico{display:none}
-  .card h3,.card.wide h3{font-family:"Source Serif 4",serif;font-weight:600;font-size:1.22rem;color:var(--teal);margin-bottom:6px}
-  .card p,.card.wide p{color:var(--ink-soft)}
-  .sobre-photo img{border-radius:2px;box-shadow:none}
-  .facts .k{font-weight:600;letter-spacing:.04em}
-  .panel{border-radius:4px;box-shadow:none;background:var(--surface)}
-  .info-row svg{width:18px;height:18px;color:var(--ink-soft)}
-  .btn-ghost{background:none;border-color:var(--line)}
-  .btn-ghost:hover{background:none;border-color:var(--teal)}
-  .chips{gap:2px 0;line-height:1.7}
-  .chip{background:none;padding:0;border-radius:0;color:var(--ink);font-weight:500;font-size:.95rem}
-  .chip:not(:last-child)::after{content:"·";margin:0 9px;color:var(--amber)}
-  .ressalva{background:none;border:0;border-left:2px solid var(--amber);border-radius:0;padding:2px 0 2px 14px}
-  .steps{gap:0 40px}
-  .step{background:none;border:0;border-top:1px solid rgba(245,242,236,.25);border-radius:0;padding:22px 0 8px}
-  .step .num{font-size:2.6rem;font-weight:500;color:#e59a74}
-  .step h3{font-family:"Source Serif 4",serif;font-weight:600;font-size:1.2rem}
-  .material-panel{border-radius:4px}
-  .material-panel>div>span{text-transform:none;letter-spacing:0;font-size:.95rem;font-weight:500}
-  details{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0}
-  details:first-of-type{border-top:1px solid var(--line)}
-  summary{padding:20px 44px 20px 0;font-weight:600}
-  summary::after{right:4px}
-  details .a{padding:0 0 22px}
-  .toast{border-radius:4px}
-  .usp{margin-top:6px;font-size:.9rem;color:var(--ink-soft);display:flex;align-items:center;gap:10px}
-  .usp::before{content:"";width:18px;height:2px;background:var(--amber);flex:none}
-  .locais{display:grid;gap:0 40px;margin-top:36px}
-  @media(min-width:820px){.locais{grid-template-columns:repeat(3,1fr)}}
-  .local{border-top:1px solid var(--line);padding:22px 0 8px}
-  .local h3{font-family:"Source Serif 4",serif;font-weight:600;font-size:1.3rem;color:var(--teal);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-  .local .sub{color:var(--ink-soft);font-size:.95rem;margin-bottom:10px}
-  .local p{font-size:.97rem;margin-bottom:6px}
-  .local a{font-weight:600}
-  .breve{font-family:"DM Sans",sans-serif;font-size:.78rem;font-weight:600;color:#934620;letter-spacing:.06em;text-transform:uppercase}
-  
-  .casa{background:var(--surface);border-bottom:1px solid var(--line)}
-  .casa-in{display:grid;gap:32px;align-items:center}
-  @media(min-width:900px){.casa-in{grid-template-columns:1.25fr .75fr;gap:64px}}
-  .casa-kicker{display:inline-flex;align-items:center;gap:12px;color:#934620;font-weight:600;font-size:.9rem}
-  .casa-kicker::before{content:"";width:28px;height:2px;background:var(--amber)}
-  .casa h2{font-family:"Source Serif 4",serif;font-weight:600;font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.1;letter-spacing:-.02em;color:var(--teal);margin:14px 0}
-  .casa p{color:var(--ink-soft);font-size:1.05rem;max-width:36rem}
-  .casa-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
-  .casa-btn{background:#a5552f;color:#fff}
-  .casa-btn:hover{background:#8c4524}
-  .casa-link{font-weight:600}
-  .casa-precos dl{border-top:2px solid var(--teal)}
-  .casa-precos dl div{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
-  .casa-precos dt{font-weight:600}
-  .casa-precos dd{font-family:"Source Serif 4",serif;font-size:1.9rem;font-weight:600;color:var(--teal);text-align:right;line-height:1.1}
-  .casa-precos small{display:block;font-family:"DM Sans",sans-serif;font-size:.8rem;font-weight:500;color:var(--ink-soft)}
-  .casa-precos p{font-size:.9rem;margin-top:12px}
-  
-
-  /* mapa anatômico */
-  .mapa{display:grid;gap:8px 64px;align-items:center}
-  @media(min-width:860px){.mapa{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
-
-  /* ---------- figura ---------- */
-  .mapa figure{position:relative;max-width:min(420px,78vw);width:100%;margin:0 auto}
-  svg.cabeca{display:block;width:100%;height:auto;overflow:visible}
-  .contorno{fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .anat{fill:none;stroke:#7FA39A;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:stroke .35s,opacity .35s,stroke-width .35s}
-  .anat.on{stroke:var(--amber);opacity:1;stroke-width:1.6}
-  .grade line{stroke:var(--line);stroke-width:.6}
-
-  .osso{fill:none;stroke:#7FA39A;stroke-width:.9;opacity:.4}
-  .moldura{fill:var(--bg);stroke:var(--teal);stroke-width:1}
-  .guia{fill:none;stroke:var(--teal);stroke-width:.6;opacity:.45;transition:stroke .3s,opacity .3s}
-  .guia.on{stroke:var(--amber);opacity:.9}
-  .atras{stroke-dasharray:2.5 2;opacity:.75}
-  .atras.on{stroke-dasharray:none}
-  .tracej{stroke-dasharray:2 2}
-  .rotulo{font:italic 12px "Source Serif 4",Georgia,serif;fill:var(--ink-soft);text-anchor:middle}
-  .mapa figure{max-width:min(560px,100%) !important}
-  .ponto{cursor:pointer;outline:none}
-  .ponto .alvo{fill:transparent}
-  .ponto .anel{fill:var(--bg);stroke:var(--teal);stroke-width:1.1;transition:all .25s}
-  .ponto text{font:italic 600 14px "Source Serif 4",Georgia,serif;fill:var(--teal);text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:fill .25s}
-  .ponto:hover .anel,.ponto:focus-visible .anel{stroke:var(--amber)}
-  .ponto.on .anel{fill:var(--amber);stroke:var(--amber)}
-  .ponto.on text{fill:#fff}
-  .ponto:focus-visible .anel{stroke-width:2}
-
-  figcaption{margin-top:6px;text-align:center;font:italic .82rem "Source Serif 4",Georgia,serif;color:var(--ink-soft)}
-
-  /* ---------- legenda ---------- */
-  ol.legenda{list-style:none;border-top:1px solid var(--line)}
-  .legenda li{border-bottom:1px solid var(--line)}
-  .legenda button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:34px 1fr 18px;align-items:baseline;gap:6px;padding:16px 0}
-  .legenda .n{font:italic 600 1rem "Source Serif 4",Georgia,serif;color:#7FA39A;transition:color .25s}
-  .legenda .t{font:600 1.15rem/1.3 "Source Serif 4",Georgia,serif;color:var(--teal)}
-  .legenda .mais{position:relative;width:12px;height:12px;align-self:center}
-  .legenda .mais::before,.legenda .mais::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1px;background:var(--teal);transition:transform .3s}
-  .legenda .mais::after{transform:rotate(90deg)}
-  .legenda button:focus-visible .t{text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:4px}
-  .legenda li.on .n{color:var(--amber)}
-  .legenda li.on .mais::after{transform:rotate(0)}
-  .legenda .corpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
-  .legenda li.on .corpo{grid-template-rows:1fr}
-  .legenda .corpo>div{overflow:hidden}
-  .legenda .corpo p{padding:0 0 18px 40px;color:var(--ink-soft);font-size:.95rem;max-width:46ch}
-
-  /* ---------- rodapé da seção ---------- */
-  .notas{display:grid;gap:0 48px;margin-top:56px;border-top:1px solid var(--line)}
-  @media(min-width:860px){.notas{grid-template-columns:1fr 1fr}}
-  .notas div{padding:20px 0;border-bottom:1px solid var(--line)}
-  @media(min-width:860px){.notas div{border-bottom:0}}
-  .notas h3{font:600 1.05rem "Source Serif 4",Georgia,serif;color:var(--teal);margin-bottom:4px}
-  .notas p{color:var(--ink-soft);font-size:.93rem}
-  .notas a{color:#934620}
-
-  /* desenho do traço ao entrar */
-  .desenha{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
-  .desenha.vai{animation:traco 2.4s cubic-bezier(.6,.1,.3,1) forwards}
-  @keyframes traco{to{stroke-dashoffset:0}}
-  @media (prefers-reduced-motion:reduce){.desenha{stroke-dasharray:none;stroke-dashoffset:0}.desenha.vai{animation:none}}
-</style>
+<link rel="stylesheet" href="editorial.css">
+<link rel="stylesheet" href="tema-c.css">
 <meta name="google-site-verification" content="RmUXNyLa53WN4UsQ5M1JJ0qKCg0KAxM5r7G12l--2uk" />
 </head>
 <body>
-<header id="topo">
-  <div class="wrap header-in">
-    <a class="brand" href="#inicio" aria-label="Dr. Leonardo Peron — início">
-      <b>Dr. Leonardo Peron</b>
-      <span>Otorrinolaringologia</span>
-    </a>
-    <nav class="main" aria-label="Navegação principal">
-      <a href="#trata">Atendimento</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#local">Onde atendo</a>
-      <a href="atendimento-domiciliar/index.html">Em casa</a>
-      <a href="#faq">Dúvidas</a>
-      <a href="materiais/">Materiais</a>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="ed-header" id="topo">
+  <div class="h-wrap ed-header-in">
+    <a class="ed-brand" href="#conteudo"><b>Dr. Leonardo Peron</b><span>Otorrinolaringologista</span></a>
+    <nav class="ed-nav" aria-label="Navegação principal">
+      <a href="#queixas">Queixas</a><a href="#local">Onde atendo</a><a href="atendimento-domiciliar/">Em casa</a><a href="convenios-otorrino-vitoria/">Convênios</a><a href="#sobre">Sobre</a><a href="#faq">Dúvidas</a>
     </nav>
-    <a class="btn btn-head" href="#agendar" data-agendar>Agendar consulta</a>
+    <a class="ed-btn ed-btn-primary ed-btn-sm" href="#agendar" data-agendar>Agendar consulta</a>
   </div>
 </header>
-
 <main id="conteudo">
-  <div class="hero" id="inicio">
-    <div class="wrap hero-in">
-      <div>
-        <span class="hero-tag">Vitória · Serra · Atendimento em casa</span>
-        <h1>Otorrino na Grande Vitória<br>para adultos e crianças</h1>
-        <p class="cred"><b>Dr. Leonardo Peron</b> · Médico otorrinolaringologista · CRM-ES&nbsp;23999 · RQE&nbsp;16401</p>
-        <p class="usp">Otorrinolaringologista formado pela USP</p>
-        <div class="hero-ctas">
-          <button class="btn btn-wa" type="button" data-agendar>Agendar pelo site</button>
-          <a class="btn btn-wa" href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron." target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.47 1.33 4.98L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.93-4.45 9.93-9.93C21.97 6.45 17.52 2 12.04 2"/></svg>
-            Agendar pelo WhatsApp
-          </a>
-          <a class="btn btn-call" href="atendimento-domiciliar/index.html">Atendimento em casa</a>
-        </div>
-        <p class="hero-note">Agendamento pelo WhatsApp (27) 99267-2492 · Consulta particular R$ 350.</p>
+  <div class="c-abre">
+    <div>
+      <h1>Otorrino na Grande Vitória para adultos e crianças</h1>
+      <p class="quem">Sou o <b>Dr. Leonardo Peron</b>, otorrinolaringologista formado pela USP. Atendo em Vitória, na Serra e na sua casa.</p>
+      <div class="h-acoes">
+        <button class="ed-btn ed-btn-primary" type="button" data-agendar>Agendar consulta</button>
+        <a class="ed-btn ed-btn-ghost" href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron." target="_blank" rel="noopener">WhatsApp (27) 99267-2492</a>
       </div>
-      <figure class="hero-photo">
-        <img src="img/dr-leonardo-hero.jpg" alt="Dr. Leonardo Peron, médico otorrinolaringologista, de jaleco branco no consultório" width="1200" height="1600" fetchpriority="high">
-        <figcaption class="hero-card">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          <div>
-            <b>Meridional Vitória · Coolmeia Serra</b>
-            <span>Terças e quintas à tarde · Em casa, com hora marcada</span>
-          </div>
-        </figcaption>
-      </figure>
+      <p class="h-nota">CRM-ES 23999 · RQE 16401</p>
     </div>
+    <figure><img src="img/recorte-retrato.webp" alt="Dr. Leonardo Peron sorrindo, de jaleco, com o otoscópio na mão" width="1000" height="1250" fetchpriority="high"></figure>
   </div>
-
-  <div class="strip">
-    <div class="wrap strip-in">
-      <div class="strip-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <div><b>Adulto e infantil</b><span>Otorrino geral, sem restringir a uma área só</span></div>
-      </div>
-      <div class="strip-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-3.5"/><path d="M22 10v6"/></svg>
-        <div><b>Formação pela USP</b><span>Residência em Otorrinolaringologia</span></div>
-      </div>
-      <div class="strip-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-        <div><b>Terças e quintas</b><span>Meridional Vitória e Coolmeia, em Serra</span></div>
-      </div>
-      <div class="strip-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-        <div><b>Também em casa</b><span>Atendimento domiciliar na Grande Vitória</span></div>
-      </div>
-    </div>
-  </div>
-
-  <section class="casa" aria-labelledby="casa-title">
-    <div class="wrap casa-in">
-      <div>
-        <span class="casa-kicker">Atendimento domiciliar</span>
-        <h2 id="casa-title">Otorrino na sua casa,<br>em toda a Grande Vitória</h2>
-        <p>Consulta completa sem trânsito e sem sala de espera, em dias úteis e fins de semana. Mais de uma pessoa da casa pode ser atendida na mesma visita, e a remoção de cerume já está incluída.</p>
-        <div class="casa-ctas">
-          <a class="btn casa-btn" href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20domiciliar%20com%20o%20Dr.%20Leonardo%20Peron.">Agendar em casa pelo WhatsApp</a>
-          <a class="casa-link" href="atendimento-domiciliar/index.html">Como funciona →</a>
-        </div>
-      </div>
-      <div class="casa-precos">
-        <dl>
-          <div><dt>Dias úteis</dt><dd>R$ 700<small>até 2 pacientes</small></dd></div>
-          <div><dt>Fins de semana</dt><dd>R$ 800<small>até 2 pacientes</small></dd></div>
-        </dl>
-        <p>3 ou mais pacientes: R$ 1.100 nos dias úteis e R$ 1.200 nos fins de semana.</p>
-      </div>
-    </div>
+  <section class="c-tres" id="local" aria-label="Onde ser atendido">
+    <div class="c-cons"><h2>No consultório</h2>
+      <p><span class="quando">Terças, 13h às 17h</span><br>Meridional Vitória, Mata da Praia</p>
+      <p><span class="quando">Quintas, 12h às 17h30</span><br>Coolmeia, Laranjeiras, Serra</p>
+      <p>Consulta particular no Meridional: R$ 350.</p>
+      <div class="h-links"><a href="meridional-vitoria/">Ver o consultório</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Meridional+Vit%C3%B3ria+Rua+Desembargador+Jos%C3%A9+Fortunato+Ribeiro+30+Mata+da+Praia+Vit%C3%B3ria+ES" target="_blank" rel="noopener">Como chegar</a></div></div>
+    <div class="c-casa"><h2>Na sua casa</h2>
+      <p><span class="quando">Dias úteis e fins de semana</span><br>Em toda a Grande Vitória</p>
+      <p>R$ 700 nos dias úteis e R$ 800 nos fins de semana, para até 2 pacientes. Com 3 ou mais, R$ 1.100 e R$ 1.200. A remoção de cera já está incluída.</p>
+      <div class="h-links"><button type="button" data-agendar data-agendar-local="domiciliar">Agendar em casa</button><a href="atendimento-domiciliar/">Como funciona</a></div></div>
+    <div class="c-plano"><h2>Por convênio</h2>
+      <p><span class="quando">14 convênios aceitos</span><br>No Meridional Vitória</p>
+      <p>Bradesco Saúde, Sul América, Porto Seguro, Caixa Saúde, GEAP, Postal Saúde e outros.</p>
+      <div class="h-links"><a href="#convenios">Ver a lista</a><a href="convenios-otorrino-vitoria/">Reembolso</a></div></div>
   </section>
+  <div class="h-wrap">
+  <section class="h-sec" id="queixas" aria-labelledby="q-t"><div class="c-queixas">
+    <figure><img src="img/recorte-otoscopio.webp" alt="" width="640" height="1103" loading="lazy"></figure>
+    <div><h2 id="q-t">O que você está sentindo?</h2><ul style="margin-top:14px">
+<li><a href="ouvido-tampado-gripe-aviao-mergulho/"><b>Ouvido tampado</b><span>Depois de gripe, avião ou mergulho</span></a></li>
+<li><a href="lavagem-de-ouvido-vitoria/"><b>Cera no ouvido</b><span>Como é a lavagem e quando ela não é indicada</span></a></li>
+<li><a href="dor-de-ouvido-praia-piscina/"><b>Dor de ouvido</b><span>Muito comum depois de praia e piscina</span></a></li>
+<li><a href="tontura-vertigem-vitoria/"><b>Tontura e zumbido</b><span>Vertigem, “labirintite” e cristais do ouvido</span></a></li>
+<li><a href="sinusite-rinite-vitoria/"><b>Nariz entupido</b><span>Sinusite, rinite e desvio de septo</span></a></li>
+<li><a href="otorrino-infantil-vitoria/"><b>Criança sempre doente</b><span>Otite, ronco, adenoide e atraso de fala</span></a></li>
+<li><a href="#mapa-4"><b>Ronco e apneia</b><span>Ronco alto, pausas e sono que não descansa</span></a></li>
+<li><a href="#mapa-3"><b>Garganta e voz</b><span>Dor de repetição, rouquidão e pigarro</span></a></li>
+</ul><p class="h-lead">Não achou a sua queixa? <a href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron." target="_blank" rel="noopener">Pergunte no WhatsApp</a>.</p></div>
+  </div></section>
 
-  <section class="trata" id="trata">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Como posso ajudar?</h2>
-        <p>Toque numa região para ver as queixas que acompanho no consultório.</p>
-      </div>
-      <div class="mapa">
-        <figure>
-      <svg class="cabeca" viewBox="-150 24 570 452" role="img" aria-label="Corte da cabeça e do pescoço, com detalhe do ouvido, mostrando as regiões atendidas pelo otorrino">
+  <section class="h-sec" id="sobre" aria-labelledby="s-t"><div class="h-lado">
+    <div><h2 id="s-t">Quem vai atender você</h2></div>
+    <div class="h-texto"><p>Sou médico <b>otorrinolaringologista formado pela USP</b> e atendo adultos e crianças, desde recém-nascidos, com queixas de ouvido, nariz, garganta, voz, ronco e tontura.</p>
+      <p>Trabalho com pontualidade, escuta sem pressa, exame cuidadoso e explicação clara do diagnóstico. Muitos casos se resolvem com tratamento clínico. Quando o caso pede exame, como a nasofibrolaringoscopia, ou cirurgia, a decisão é combinada com você.</p>
+      <figure class="ed-photo"><img src="img/artigos/consultorio-otoscopio.jpg" alt="Dr. Leonardo Peron com o otoscópio na mão, ao lado da cadeira de exame" width="1200" height="750" loading="lazy"></figure></div>
+  </div></section>
+
+  <section class="h-sec" id="convenios" aria-labelledby="c-t"><div class="h-lado">
+    <div><h2 id="c-t">Particular e convênios</h2></div>
+    <div><p class="h-preco">R$ 350</p><p class="h-lead" style="margin-bottom:26px">Consulta particular no Meridional Vitória. Lá também atendo por 14 convênios:</p>
+      <ul class="h-conv"><li>Bradesco Saúde</li><li>Sul América Saúde</li><li>Porto Seguro Saúde</li><li>Caixa Saúde</li><li>GEAP</li><li>Postal Saúde</li><li>Life Empresarial</li><li>SEPACO</li><li>PASA</li><li>CESAN</li><li>Vale do Rio Doce</li><li>FUSMA — Marinha</li><li>Meridional</li><li>Best Senior</li></ul>
+      <p class="h-lead">A cobertura varia conforme o plano. Confirme ao agendar e leve a carteirinha e um documento com foto.</p>
+      <div class="h-links"><a href="convenios-otorrino-vitoria/">Guia dos convênios e do reembolso</a></div></div>
+  </div></section>
+
+  <section class="h-sec" id="trata" aria-labelledby="m-t">
+    <h2 id="m-t">Procure pela parte do corpo</h2>
+    <p class="h-lead">Toque num número para ver o que acompanho no consultório.</p>
+    <div class="h-mapa"><figure><svg class="cabeca" viewBox="-150 24 570 452" role="img" aria-label="Corte da cabeça e do pescoço, com detalhe do ouvido, mostrando as regiões atendidas pelo otorrino">
         <!-- ======= CORTE SAGITAL ======= -->
         <!-- coluna cervical -->
         <g class="osso">
@@ -536,7 +158,7 @@
         </g>
 
         <!-- contorno da pele (o traço) -->
-        <path class="contorno desenha" d="
+        <path class="contorno" d="
           M 146 470
           C 142 420 134 372 132 340
           C 130 318 118 300 104 286
@@ -628,10 +250,7 @@
         <g class="ponto" data-r="2" tabindex="0" role="button" aria-label="Nariz e seios da face"><circle class="alvo" cx="400" cy="222" r="26"/><circle class="anel" cx="400" cy="222" r="13"/><text x="400" y="222">2</text></g>
         <g class="ponto" data-r="4" tabindex="0" role="button" aria-label="Ronco e apneia do sono"><circle class="alvo" cx="400" cy="284" r="26"/><circle class="anel" cx="400" cy="284" r="13"/><text x="400" y="284">4</text></g>
         <g class="ponto" data-r="3" tabindex="0" role="button" aria-label="Garganta e voz"><circle class="alvo" cx="400" cy="366" r="26"/><circle class="anel" cx="400" cy="366" r="13"/><text x="400" y="366">3</text></g>
-      </svg>
-          <figcaption>Corte do nariz, da boca e do pescoço · detalhe do ouvido</figcaption>
-        </figure>
-        <ol class="legenda">
+      </svg></figure><ol class="legenda">
       <li data-r="1"><button aria-expanded="false"><span class="n">1</span><span class="t">Ouvido e audição</span><span class="mais"></span></button>
         <div class="corpo"><div><p>Dor de ouvido, otites, zumbido, perda de audição, ouvido tampado, cera impactada e secreção.</p></div></div></li>
       <li data-r="2"><button aria-expanded="false"><span class="n">2</span><span class="t">Nariz e seios da face</span><span class="mais"></span></button>
@@ -642,299 +261,68 @@
         <div class="corpo"><div><p>Ronco alto, pausas na respiração durante o sono, sono que não descansa e sonolência durante o dia.</p></div></div></li>
       <li data-r="5"><button aria-expanded="false"><span class="n">5</span><span class="t">Tontura e equilíbrio</span><span class="mais"></span></button>
         <div class="corpo"><div><p>Vertigem, sensação de que tudo gira, desequilíbrio e enjoo ligados ao ouvido interno.</p></div></div></li>
-    </ol>
-      </div>
-      <div class="notas">
-        <div>
-          <h3>Crianças, desde recém-nascidos</h3>
-          <p>Sem limite de idade: bebês, crianças e adolescentes com otites de repetição, respiração pela boca, ronco, adenoide e amígdalas aumentadas ou atraso de fala ligado à audição.</p>
-        </div>
-        <div>
-          <h3>Exames e cirurgia, quando indicados</h3>
-          <p>Muitos casos se resolvem com tratamento clínico. Quando há indicação de exame ou cirurgia, a decisão é tomada junto com você. Não achou sua queixa? <a href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron.">Pergunte no WhatsApp</a>.</p>
-        </div>
-      </div>
-    </div>
+    </ol></div>
   </section>
 
-  <section id="sobre">
-    <div class="wrap sobre">
-      <figure class="sobre-photo reveal">
-        <img src="img/dr-leonardo-sobre.jpg" alt="Retrato do Dr. Leonardo Peron no consultório" width="1200" height="1600" loading="lazy">
-      </figure>
-      <div class="sobre-txt reveal">
-        <div class="sec-head" style="margin-bottom:20px">
-          <h2>Sobre o Dr. Leonardo</h2>
-        </div>
-        <p>Sou médico <b>otorrinolaringologista formado pela USP</b> e atendo na Grande Vitória pacientes adultos e crianças com queixas de ouvido, nariz, garganta, voz, ronco e tontura.</p>
-        <p>Minha forma de trabalhar é direta: pontualidade no horário marcado, escuta sem pressa, exame cuidadoso e explicação clara do diagnóstico. Quando o caso pede exame no consultório (como lavagem de ouvido ou nasofibrolaringoscopia) ou cirurgia, a decisão é combinada com você, sem falsas promessas.</p>
-        <ul class="facts">
-          <li><span class="k">Médico</span><span class="v">Dr. Leonardo Peron — Otorrinolaringologista</span></li>
-          <li><span class="k">Registro</span><span class="v">CRM-ES 23999 · RQE 16401</span></li>
-          <li><span class="k">Formação</span><span class="v">Residência em Otorrinolaringologia pela USP</span></li>
-          <li><span class="k">Atende</span><span class="v">Adultos e crianças desde recém-nascidos (sem limite de idade)</span></li>
-          <li><span class="k">Onde</span><span class="v">Meridional Vitória (Mata da Praia) · Coolmeia (Laranjeiras, Serra) · Em casa</span></li>
-          <li><span class="k">Horário</span><span class="v">Terças, 13h às 17h · Quintas, 12h às 17h30</span></li>
-        </ul>
-      </div>
+  <section class="h-sec" id="agendar" aria-labelledby="a-t"><div class="h-lado">
+    <div><h2 id="a-t">Como agendar</h2></div>
+    <div><ol class="h-passos"><li>Preencha o pedido aqui no site ou chame no <a href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron.">WhatsApp (27) 99267-2492</a>.</li><li>Diga onde prefere (Meridional às terças, Coolmeia às quintas ou em casa) e se é particular ou convênio.</li><li>Você recebe o horário confirmado. No dia, leve documento com foto, carteirinha do plano e exames anteriores, se tiver.</li></ol>
+      <div class="h-acoes"><button class="ed-btn ed-btn-primary" type="button" data-agendar>Agendar pelo site</button><a class="ed-btn ed-btn-ghost" href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron." target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div></div>
+  </div></section>
+
+  <section class="h-sec" id="guias" aria-labelledby="g-t"><div class="h-lado">
+    <div><h2 id="g-t">Todos os guias</h2></div>
+    <div class="h-livro">
+      <div><h3>Ouvido</h3><ul><li><a href="dor-de-ouvido-praia-piscina/">Dor de ouvido depois de praia e piscina</a></li><li><a href="ouvido-tampado-gripe-aviao-mergulho/">Ouvido tampado: gripe, avião e mergulho</a></li><li><a href="lavagem-de-ouvido-vitoria/">Lavagem de ouvido e cera</a></li><li><a href="tontura-vertigem-vitoria/">Tontura, vertigem e zumbido</a></li></ul></div>
+      <div><h3>Nariz</h3><ul><li><a href="sinusite-rinite-vitoria/">Sinusite, rinite e desvio de septo</a></li><li><a href="materiais/spray-nasal/">Simulador: como o spray nasal age</a></li></ul></div>
+      <div><h3>Crianças</h3><ul><li><a href="otorrino-infantil-vitoria/">Otorrino infantil</a></li></ul></div>
+      <div><h3>Consulta</h3><ul><li><a href="meridional-vitoria/">Consultório no Meridional Vitória</a></li><li><a href="atendimento-domiciliar/">Atendimento em casa</a></li><li><a href="convenios-otorrino-vitoria/">Convênios e reembolso</a></li><li><a href="materiais/">Materiais dos vídeos</a></li></ul></div>
     </div>
-  </section>
+  </div></section>
 
-  <section id="local">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Onde atendo</h2>
-        <p>Consultório em Vitória e na Serra, e atendimento em casa em toda a Grande Vitória.</p>
-      </div>
-      <div class="local-grid">
-        <article class="panel reveal">
-          <h3>Meridional Vitória</h3>
-          <p class="sub">Centro de Especialidades</p>
-          <div class="info-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <div><b>Rua Desembargador José Fortunato Ribeiro, 30</b><span>Mata da Praia, Vitória/ES · CEP 29066-070</span></div>
-          </div>
-          <div class="info-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            <div><b>Terças-feiras, das 13h às 17h</b><span>Consultas com hora marcada pelo WhatsApp, pela central ou pelo app do Meridional.</span></div>
-          </div>
-          <div class="info-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <div><b>Central do hospital: (27) 3346-2010</b><span>Também agenda, de segunda a sexta, das 7h às 19h.</span></div>
-          </div>
-          <div class="actions">
-            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Meridional+Vit%C3%B3ria+Rua+Desembargador+Jos%C3%A9+Fortunato+Ribeiro+30+Mata+da+Praia+Vit%C3%B3ria+ES" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px"><path d="M9 20l-6-3V4l6 3 6-3 6 3v13l-6-3-6 3Z"/><path d="M9 7v13M15 4v13"/></svg>
-              Como chegar
-            </a>
-            <button class="btn btn-ghost" type="button" id="copyAddr">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              Copiar endereço
-            </button>
-          </div>
-          <p style="margin-top:12px;font-size:.9rem"><a href="meridional-vitoria/">Convênios aceitos, horário e consulta particular no Meridional →</a></p>
-        </article>
-
-        <article class="panel reveal">
-          <h3>Particular e convênios</h3>
-          <p class="sub">Consulta particular no Meridional Vitória</p>
-          <div class="price"><span class="val">R$ 350</span><span class="per">por consulta</span></div>
-          <p style="color:var(--ink-soft);font-size:.95rem;margin-top:8px">Convênios atendidos no Meridional Vitória:</p>
-          <div class="chips" aria-label="Convênios atendidos">
-            <span class="chip">Bradesco Saúde</span>
-            <span class="chip">Sul América Saúde</span>
-            <span class="chip">Porto Seguro Saúde</span>
-            <span class="chip">Caixa Saúde</span>
-            <span class="chip">GEAP</span>
-            <span class="chip">Postal Saúde</span>
-            <span class="chip">Life Empresarial</span>
-            <span class="chip">SEPACO</span>
-            <span class="chip">PASA</span>
-            <span class="chip">CESAN</span>
-            <span class="chip">Vale do Rio Doce</span>
-            <span class="chip">FUSMA — Marinha</span>
-            <span class="chip">Meridional</span>
-            <span class="chip">Best Senior</span>
-          </div>
-          <p class="ressalva">A cobertura pode variar conforme o seu plano e produto. <b>Confirme se o seu convênio cobre a consulta ao agendar</b> e leve a carteirinha e um documento com foto no dia. <a href="convenios-otorrino-vitoria/">Ver guia dos 14 convênios e reembolso →</a></p>
-        </article>
-      </div>
-      <div class="locais">
-        <div class="local reveal">
-          <h3>Coolmeia</h3>
-          <p class="sub">Laranjeiras, Serra</p>
-          <p><b>Quintas-feiras, das 12h às 17h30</b></p>
-          <p>Convênios: consulte ao agendar.</p>
-        </div>
-        <div class="local reveal">
-          <h3>Otovix <span class="breve">Em breve</span></h3>
-          <p class="sub">Vila Velha</p>
-          <p>Nova unidade de atendimento em Vila Velha.</p>
-        </div>
-        <div class="local reveal">
-          <h3>Em casa</h3>
-          <p class="sub">Toda a Grande Vitória</p>
-          <p>Consulta com hora marcada, em dias úteis e fins de semana.</p>
-          <p><a href="atendimento-domiciliar/index.html">Como funciona e valores →</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="agendar" id="agendar">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Como agendar</h2>
-        <p>Você pode deixar seu pedido pelo formulário do site ou chamar no WhatsApp, para qualquer local. São três passos simples:</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal">
-          <div class="num">1</div>
-          <h3>Chame no WhatsApp</h3>
-          <p>Mande uma mensagem para <a href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron.">(27) 99267-2492</a>. No Meridional Vitória, também dá para agendar pela central (27) 3346-2010 ou pelo app do hospital.</p>
-        </div>
-        <div class="step reveal">
-          <div class="num">2</div>
-          <h3>Escolha onde</h3>
-          <p>Meridional Vitória às terças, Coolmeia às quintas ou em casa. Informe se é particular ou convênio.</p>
-        </div>
-        <div class="step reveal">
-          <div class="num">3</div>
-          <h3>Confirme e compareça</h3>
-          <p>Você recebe o horário confirmado. No dia, chegue com antecedência e leve documento com foto, carteirinha do plano e exames anteriores, se tiver.</p>
-        </div>
-      </div>
-      <div class="agendar-ctas reveal">
-        <button class="btn btn-wa" type="button" data-agendar>Agendar pelo site</button>
-        <a class="btn btn-wa" href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.47 1.33 4.98L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.93-4.45 9.93-9.93C21.97 6.45 17.52 2 12.04 2"/></svg>
-          Agendar pelo WhatsApp
-        </a>
-        <a class="btn btn-call" href="atendimento-domiciliar/index.html">Atendimento em casa</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="material-feature" aria-labelledby="material-title">
-    <div class="wrap">
-      <div class="material-panel">
-        <div>
-          <span>Dos vídeos para o site</span>
-          <h2 id="material-title">Como o spray nasal muda a respiração?</h2>
-          <p>Experimente o simulador. Avance os dias, acompanhe o gráfico e ouça o som da respiração mudar.</p>
-          <a class="btn btn-wa" href="materiais/spray-nasal/index.html">Abrir simulador <span aria-hidden="true">→</span></a>
-        </div>
-        <svg viewBox="0 0 780 560" fill="none" aria-hidden="true">
-<g stroke="#7fa39a" stroke-width="2" opacity=".6">
-<path d="M20 570 Q50 230 444 258 T830 45"/><path d="M34 570 Q64 222 444 248 T830 37"/><path d="M48 570 Q78 214 444 238 T830 29"/><path d="M62 570 Q92 206 444 228 T830 21"/><path d="M76 570 Q106 198 444 218 T830 13"/><path d="M90 570 Q120 190 444 208 T830 5"/><path d="M104 570 Q134 182 444 198 T830 -3"/><path d="M118 570 Q148 174 444 188 T830 -11"/><path d="M132 570 Q162 166 444 178 T830 -19"/><path d="M146 570 Q176 158 444 168 T830 -27"/><path d="M160 570 Q190 150 444 158 T830 -35"/><path d="M174 570 Q204 142 444 148 T830 -43"/>
-</g>
-<g transform="translate(443 337) rotate(23)" stroke="#f5f2ec" stroke-width="6" stroke-linejoin="round">
-<path fill="#1e4a42" d="M-51-59Q-100-37-100 5V144Q-100 173-70 173H70Q100 173 100 144V5Q100-37 51-59Z"/>
-<rect x="-56" y="-103" width="112" height="46" rx="9" fill="#1e4a42"/>
-<path d="M-31-104V-145H31V-104M-40-165L-16-277Q-15-284-9-284H9Q15-284 16-277L40-165" fill="#1e4a42"/>
-<rect x="-91" y="-168" width="182" height="22" rx="11" fill="#f5f2ec"/>
-<path d="M-100 25H100M-100 120H100" stroke="#7fa39a"/>
-<path d="M-62 57H25M-62 83H-6" stroke-linecap="round"/>
-<path d="M0-312V-360M-25-307L-53-347M25-307L53-347" stroke="#7fa39a" stroke-linecap="round"/>
-</g></svg>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Perguntas frequentes</h2>
-      </div>
-      <div class="faq-list reveal">
-        <details>
+  <section class="h-sec" id="faq" aria-labelledby="f-t"><div class="h-lado">
+    <div><h2 id="f-t">Dúvidas frequentes</h2></div>
+    <div class="ed-faq"><details>
           <summary>Em que dias e horários o Dr. Leonardo atende?</summary>
-          <p class="a">Às <b>terças, das 13h às 17h</b>, no Meridional Vitória (Mata da Praia), e às <b>quintas, das 12h às 17h30</b>, na Coolmeia (Laranjeiras, Serra). Também atendo <b>em casa</b>, em toda a Grande Vitória, com hora marcada. O agendamento é pelo WhatsApp <b>(27) 99267-2492</b>.</p>
-        </details>
+          <div class="ed-faq-a"><p>Às <b>terças, das 13h às 17h</b>, no Meridional Vitória (Mata da Praia), e às <b>quintas, das 12h às 17h30</b>, na Coolmeia (Laranjeiras, Serra). Também atendo <b>em casa</b>, em toda a Grande Vitória, com hora marcada. O agendamento é pelo WhatsApp <b>(27) 99267-2492</b>.</p></div></details>
         <details>
           <summary>Atende crianças?</summary>
-          <p class="a">Sim, <b>sem limite de idade</b> — desde recém-nascidos e bebês até adolescentes e adultos, incluindo otites de repetição, respiração pela boca, ronco e avaliação de adenoide e amígdalas. <a href="otorrino-infantil-vitoria/">Veja o guia de otorrino infantil</a>.</p>
-        </details>
+          <div class="ed-faq-a"><p>Sim, <b>sem limite de idade</b> — desde recém-nascidos e bebês até adolescentes e adultos, incluindo otites de repetição, respiração pela boca, ronco e avaliação de adenoide e amígdalas. <a href="otorrino-infantil-vitoria/">Veja o guia de otorrino infantil</a>.</p></div></details>
         <details>
           <summary>Quais convênios são aceitos?</summary>
-          <p class="a">No Meridional Vitória são <b>14 planos</b>: Bradesco Saúde, Sul América Saúde, Porto Seguro Saúde, Caixa Saúde, GEAP, Postal Saúde, Life Empresarial, SEPACO, PASA, CESAN, Vale do Rio Doce, Marinha (FUSMA), Meridional e Best Senior. Na Coolmeia, consulte ao agendar. <a href="convenios-otorrino-vitoria/">Veja detalhes de cobertura, procedimentos e reembolso</a>.</p>
-        </details>
+          <div class="ed-faq-a"><p>No Meridional Vitória são <b>14 planos</b>: Bradesco Saúde, Sul América Saúde, Porto Seguro Saúde, Caixa Saúde, GEAP, Postal Saúde, Life Empresarial, SEPACO, PASA, CESAN, Vale do Rio Doce, Marinha (FUSMA), Meridional e Best Senior. Na Coolmeia, consulte ao agendar. <a href="convenios-otorrino-vitoria/">Veja detalhes de cobertura, procedimentos e reembolso</a>.</p></div></details>
         <details>
           <summary>O que devo levar na primeira consulta?</summary>
-          <p class="a">Documento com foto, carteirinha do convênio (se for o caso) e <b>exames anteriores</b> relacionados à queixa — audiometria, tomografia, endoscopia nasal ou exames de sangue, por exemplo. Também ajuda anotar os remédios que você usa e desde quando sente os sintomas.</p>
-        </details>
+          <div class="ed-faq-a"><p>Documento com foto, carteirinha do convênio (se for o caso) e <b>exames anteriores</b> relacionados à queixa — audiometria, tomografia, endoscopia nasal ou exames de sangue, por exemplo. Também ajuda anotar os remédios que você usa e desde quando sente os sintomas.</p></div></details>
         <details>
           <summary>Preciso de encaminhamento para marcar?</summary>
-          <p class="a">Para consulta particular, não. Para convênio, alguns planos exigem guia ou encaminhamento — informamos na hora do agendamento se o seu plano pede algum documento.</p>
-        </details>
+          <div class="ed-faq-a"><p>Para consulta particular, não. Para convênio, alguns planos exigem guia ou encaminhamento — informamos na hora do agendamento se o seu plano pede algum documento.</p></div></details>
         <details>
           <summary>Onde fica o consultório?</summary>
-          <p class="a">No <b>Meridional Vitória</b>, Rua Desembargador José Fortunato Ribeiro, 30, Mata da Praia, Vitória/ES (CEP 29066-070), e na <b>Coolmeia</b>, em Laranjeiras, Serra. Use o botão “Como chegar” para abrir a rota até o Meridional.</p>
-        </details>
+          <div class="ed-faq-a"><p>No <b>Meridional Vitória</b>, Rua Desembargador José Fortunato Ribeiro, 30, Mata da Praia, Vitória/ES (CEP 29066-070), e na <b>Coolmeia</b>, em Laranjeiras, Serra. Use o botão “Como chegar” para abrir a rota até o Meridional.</p></div></details>
         <details>
           <summary>Vocês atendem em casa?</summary>
-          <p class="a">Sim, em toda a Grande Vitória, em dias úteis e fins de semana, com hora marcada. Veja <a href="atendimento-domiciliar/index.html">como funciona e os valores</a>.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="final">
-    <div class="wrap reveal">
-      <h2>Está com dor de ouvido, nariz entupido ou ronco?</h2>
-      <p>Agende pelo site ou pelo WhatsApp: Meridional Vitória às terças, Coolmeia às quintas ou atendimento em casa.</p>
-      <div class="hero-ctas">
-        <button class="btn btn-wa" type="button" data-agendar>Agendar pelo site</button>
-        <a class="btn btn-wa" href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.47 1.33 4.98L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.93-4.45 9.93-9.93C21.97 6.45 17.52 2 12.04 2"/></svg>
-          Agendar pelo WhatsApp
-        </a>
-        <a class="btn btn-call" href="atendimento-domiciliar/index.html">Atendimento em casa</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-in">
-      <div>
-        <h4>Dr. Leonardo Peron</h4>
-        <p>Médico Otorrinolaringologista<br>CRM-ES 23999 · RQE 16401<br>Otorrinolaringologista formado pela USP<br>Atendimento adulto e infantil</p>
-      </div>
-      <div>
-        <h4>Onde atendo</h4>
-        <p>Meridional Vitória · terças, 13h às 17h<br>Rua Desembargador José Fortunato Ribeiro, 30<br>Mata da Praia, Vitória/ES · CEP 29066-070</p>
-        <p style="margin-top:10px">Coolmeia · quintas, 12h às 17h30<br>Laranjeiras, Serra/ES</p>
-        <p style="margin-top:10px">Em casa · Grande Vitória</p>
-      </div>
-      <div>
-        <h4>Agendamento</h4>
-        <ul>
-          <li><a href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron.">WhatsApp: (27) 99267-2492</a></li>
-          <li><a href="tel:+552733462010">Central do Meridional: (27) 3346-2010</a></li>
-          <li><a href="atendimento-domiciliar/index.html">Atendimento em casa</a></li>
-          <li><a href="https://www.doctoralia.com.br/perfil/leonardo-peron-2" target="_blank" rel="noopener">Perfil no Doctoralia</a></li>
-          <li><a href="#trata">O que trata</a> · <a href="#faq">Dúvidas frequentes</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="foot-legal">Dr. Leonardo Peron — Médico Otorrinolaringologista — CRM-ES 23999 · RQE 16401. As informações desta página são de caráter informativo e não substituem a consulta médica. Em caso de urgência, procure um pronto-socorro.</p>
+          <div class="ed-faq-a"><p>Sim, em toda a Grande Vitória, em dias úteis e fins de semana, com hora marcada. Veja <a href="atendimento-domiciliar/index.html">como funciona e os valores</a>.</p></div></details></div>
+  </div></section>
   </div>
-</footer>
-
-<div class="sticky-cta" id="stickyCta" aria-label="Agendamento rápido">
-  <button class="btn btn-wa" type="button" data-agendar>Agendar pelo site</button>
-  <a class="btn btn-call" href="atendimento-domiciliar/index.html">Em casa</a>
-</div>
-
+  <section class="h-fim"><div class="h-wrap">
+    <h2>Vamos marcar a sua consulta?</h2>
+    <p>Meridional Vitória às terças, Coolmeia às quintas ou na sua casa.</p>
+    <div class="h-acoes"><button class="ed-btn" type="button" data-agendar>Agendar pelo site</button><a class="ed-btn" href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron." target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>
+  </div></section>
+</main>
+<footer class="ed-footer"><div class="h-wrap">
+  <div class="h-rodape">
+    <div><strong>Dr. Leonardo Peron</strong><p>Médico otorrinolaringologista<br>CRM-ES 23999 · RQE 16401<br>Formado pela USP</p></div>
+    <div><strong>Onde atendo</strong><p>Meridional Vitória, terças, 13h às 17h<br>Rua Desembargador José Fortunato Ribeiro, 30, Mata da Praia, Vitória, CEP 29066-070<br>Coolmeia, Serra, quintas, 12h às 17h30<br>Em casa, na Grande Vitória</p></div>
+    <div><strong>Contato</strong><p><a href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron.">WhatsApp (27) 99267-2492</a><br><a href="tel:+552733462010">Central do Meridional (27) 3346-2010</a><br>Segunda a sexta, 7h às 19h<br><a href="https://www.doctoralia.com.br/perfil/leonardo-peron-2" target="_blank" rel="noopener">Perfil no Doctoralia</a></p></div>
+  </div>
+  <p class="ed-legal">As informações desta página são de caráter informativo e não substituem a consulta médica. Em caso de urgência, procure um pronto-socorro ou ligue para o SAMU (192).</p>
+</div></footer>
+<div class="ed-mobile-bar" aria-label="Agendamento rápido"><button class="ed-btn ed-btn-primary" type="button" data-agendar>Agendar pelo site</button><a class="ed-btn ed-btn-ghost" href="https://wa.me/5527992672492?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Leonardo%20Peron." target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
 (function(){
-  var header = document.getElementById('topo');
-  var sticky = document.getElementById('stickyCta');
-  function onScroll(){
-    var y = window.scrollY || 0;
-    header.classList.toggle('scrolled', y > 8);
-    sticky.classList.toggle('show', y > 520);
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
-
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var els = document.querySelectorAll('.reveal');
-  if (reduced || !('IntersectionObserver' in window)) {
-    els.forEach(function(el){ el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, {threshold: 0.12});
-    els.forEach(function(el){ io.observe(el); });
-  }
-
   var toast = document.getElementById('toast');
   var toastTimer = null;
   function showToast(msg){
@@ -960,36 +348,23 @@
       }
     });
   }
-})();
 
-
-  const fig = document.querySelector('svg.cabeca');
-  const itens = [...document.querySelectorAll('.legenda li')];
-  function ativa(r, rolar){
-    fig.querySelectorAll('[data-r]').forEach(el => el.classList.toggle('on', el.dataset.r.split(' ').includes(r)));
-    itens.forEach(li => {
-      const on = li.dataset.r === r;
-      li.classList.toggle('on', on);
-      li.querySelector('button').setAttribute('aria-expanded', on);
-    });
-    if (rolar && matchMedia('(max-width:859px)').matches){
-      const li = itens.find(l => l.dataset.r === r);
-      setTimeout(() => li.scrollIntoView({behavior:'smooth', block:'nearest'}), 120);
-    }
+  var fig=document.querySelector('svg.cabeca'),itens=[].slice.call(document.querySelectorAll('.legenda li'));
+  function ativa(r){
+    fig.querySelectorAll('[data-r]').forEach(function(el){el.classList.toggle('on',el.dataset.r.split(' ').includes(r));});
+    itens.forEach(function(li){var on=li.dataset.r===r;li.classList.toggle('on',on);li.querySelector('button').setAttribute('aria-expanded',on);});
   }
-  fig.querySelectorAll('.ponto').forEach(p => {
-    p.addEventListener('click', () => ativa(p.dataset.r, true));
-    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ativa(p.dataset.r, true); }});
+  fig.querySelectorAll('.ponto').forEach(function(p){
+    p.addEventListener('click',function(){ativa(p.dataset.r);});
+    p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();ativa(p.dataset.r);}});
   });
-  itens.forEach(li => li.querySelector('button').addEventListener('click', () => ativa(li.dataset.r)));
+  itens.forEach(function(li){li.querySelector('button').addEventListener('click',function(){ativa(li.dataset.r);});});
   ativa('1');
-
-  // traço sendo desenhado quando a figura aparece
-  const tracos = fig.querySelectorAll('.desenha');
-  tracos.forEach(t => t.style.setProperty('--len', Math.ceil(t.getTotalLength()) + 1));
-  new IntersectionObserver((es, io) => es.forEach(e => {
-    if (e.isIntersecting){ tracos.forEach(t => t.classList.add('vai')); io.disconnect(); }
-  }), {threshold:.3}).observe(fig);
+  // linhas do índice que ainda não têm artigo levam ao mapa, já na região certa
+  document.querySelectorAll('a[href^="#mapa-"]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();ativa(a.getAttribute('href').slice(6));document.getElementById('trata').scrollIntoView();});
+  });
+})();
 </script>
 <script src="agendar-modal.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "022a4b0995744d0b8488fdb86caf33b0"}'></script><!-- End Cloudflare Web Analytics -->
